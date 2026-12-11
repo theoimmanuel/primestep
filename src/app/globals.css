@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #0e131a;
+  color: #e5e9f0;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e131a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #273244;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #36455c;
+}
+
+/* Subtle, calm surface elevation without neon glow */
+.surface-card {
+  background-color: #151c26;
+  border-color: #242f3f;
+}
+
+.surface-inset {
+  background-color: #0f151d;
+  border-color: #202a38;
+}

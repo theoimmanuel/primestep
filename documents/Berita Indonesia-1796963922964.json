@@ -1,0 +1,5185 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "datasource",
+          "uid": "grafana"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "target": {
+          "limit": 100,
+          "matchAny": false,
+          "tags": [],
+          "type": "dashboard"
+        },
+        "type": "dashboard"
+      }
+    ]
+  },
+  "description": "analytic from online news",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 1,
+  "links": [
+    {
+      "asDropdown": true,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": false,
+      "tags": [],
+      "targetBlank": true,
+      "title": "Palestine",
+      "tooltip": "",
+      "type": "link",
+      "url": "https://s.id/indopalestine"
+    }
+  ],
+  "panels": [
+    {
+      "gridPos": {
+        "h": 7,
+        "w": 7,
+        "x": 0,
+        "y": 0
+      },
+      "id": 123,
+      "libraryPanel": {
+        "name": "Berita dalam Peta",
+        "uid": "cekdg6pciiigwd"
+      },
+      "title": "Berita dalam Peta",
+      "type": "library-panel-ref"
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "5S3tfPKIz"
+      },
+      "description": "Kata kunci disarikan dari berita menggunakan algoritma deep learning",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 16,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "always",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 17,
+        "x": 7,
+        "y": 0
+      },
+      "id": 128,
+      "options": {
+        "legend": {
+          "calcs": [
+            "sum"
+          ],
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.0.0",
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "phrases.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "8"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "created",
+              "id": "3",
+              "settings": {
+                "interval": "1d",
+                "min_doc_count": "0",
+                "timeZone": "utc",
+                "trimEdges": "0"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "hide": false,
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "_exists_:fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND -sentiment.keyword:negatif AND (-phrases:\"live streaming\") AND (-phrases:\"portal berita\") AND (-phrases:\"divisi humas polri\")  AND (-phrases:\"bengkayang\") AND -phrases:tag AND  ${Lucene:raw} AND phrases:[* TO *]",
+          "refId": "A",
+          "timeField": "created"
+        }
+      ],
+      "title": "Perkembangan Isu Utama",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "5S3tfPKIz"
+      },
+      "description": "Jumlah dari news yang dikumpulkan dan tersimpan dalam basis data xplore,\nK = kilo, ribu\nMil = million, juta",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "light-blue",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Unique Count"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Kantor Berita"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 7,
+        "x": 0,
+        "y": 7
+      },
+      "id": 29,
+      "options": {
+        "colorMode": "none",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": [
+            "sum"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {
+          "valueSize": 20
+        },
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "pluginVersion": "12.0.0",
+      "targets": [
+        {
+          "alias": "Jumlah Berita",
+          "bucketAggs": [
+            {
+              "field": "created",
+              "id": "3",
+              "settings": {
+                "interval": "1d",
+                "min_doc_count": "0",
+                "timeZone": "utc",
+                "trimEdges": "0"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "hide": false,
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "_exists_: fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND ${Lucene:raw} ",
+          "refId": "B",
+          "timeField": "created"
+        },
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "site.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "10000"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "hide": false,
+          "metrics": [
+            {
+              "field": "site.keyword",
+              "id": "1",
+              "type": "cardinality"
+            }
+          ],
+          "query": "_exists_: fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND ${Lucene:raw} ",
+          "refId": "A",
+          "timeField": "created"
+        }
+      ],
+      "title": "",
+      "type": "stat"
+    },
+    {
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 7,
+        "x": 0,
+        "y": 9
+      },
+      "id": 130,
+      "options": {
+        "code": {
+          "language": "plaintext",
+          "showLineNumbers": false,
+          "showMiniMap": false
+        },
+        "content": "Isi survei penggunaan di http://ugm.id/xsurvei\n",
+        "mode": "markdown"
+      },
+      "pluginVersion": "12.0.0",
+      "title": "",
+      "type": "text"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "description": "Post sosial media ditampilkan yang berkaitan dengan berita",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 16,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "log": 10,
+              "type": "log"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 5,
+        "x": 0,
+        "y": 11
+      },
+      "id": 132,
+      "options": {
+        "legend": {
+          "calcs": [
+            "sum"
+          ],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.0.0",
+      "targets": [
+        {
+          "alias": "IG",
+          "bucketAggs": [
+            {
+              "field": "published",
+              "id": "2",
+              "settings": {
+                "interval": "1d"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "aezxsqx4a51c0b"
+          },
+          "hide": false,
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "${Lucene:raw} ",
+          "refId": "A",
+          "timeField": "published"
+        },
+        {
+          "alias": "X",
+          "bucketAggs": [
+            {
+              "field": "published",
+              "id": "2",
+              "settings": {
+                "interval": "1d"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "cf1l9ovcif37ka"
+          },
+          "hide": false,
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "",
+          "refId": "B",
+          "timeField": "published"
+        },
+        {
+          "alias": "Berita",
+          "bucketAggs": [
+            {
+              "field": "published",
+              "id": "2",
+              "settings": {
+                "interval": "1d"
+              },
+              "type": "date_histogram"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "hide": false,
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "",
+          "refId": "C",
+          "timeField": "created"
+        }
+      ],
+      "title": "Berita dan Sosial Media",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "5S3tfPKIz"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-BlYlRd"
+          },
+          "fieldMinMax": false,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "phrases.keyword"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Kata Kunci"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Count"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Jumlah"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Jumlah"
+            },
+            "properties": []
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Kata Kunci"
+            },
+            "properties": []
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 6,
+        "x": 5,
+        "y": 11
+      },
+      "id": 126,
+      "options": {
+        "columnManagerCustomIcon": "",
+        "columnManagerNativeIcon": "table",
+        "externalExport": {
+          "enabled": false,
+          "request": {
+            "datasource": "",
+            "payload": {}
+          }
+        },
+        "isColumnManagerAvailable": false,
+        "isColumnManagerShowCustomIcon": false,
+        "nestedObjects": [],
+        "openColumnManagerMode": "group",
+        "saveUserPreference": false,
+        "showFiltersInColumnManager": false,
+        "showSortingInColumnManager": false,
+        "tables": [
+          {
+            "actionsColumnConfig": {
+              "alignment": "start",
+              "fontSize": "md",
+              "label": "",
+              "width": {
+                "auto": false,
+                "value": 100
+              }
+            },
+            "addRow": {
+              "enabled": false,
+              "permission": {
+                "mode": "",
+                "userRole": []
+              },
+              "request": {
+                "datasource": "",
+                "payload": {}
+              }
+            },
+            "deleteRow": {
+              "enabled": false,
+              "permission": {
+                "mode": "",
+                "userRole": []
+              },
+              "request": {
+                "datasource": "",
+                "payload": {}
+              }
+            },
+            "expanded": true,
+            "highlightRowsOnHover": false,
+            "items": [
+              {
+                "aggregation": "none",
+                "appearance": {
+                  "alignment": "start",
+                  "background": {
+                    "applyToRow": false
+                  },
+                  "colors": {},
+                  "header": {
+                    "fontSize": "md"
+                  },
+                  "width": {
+                    "auto": true,
+                    "min": 20,
+                    "value": 100
+                  },
+                  "wrap": true
+                },
+                "columnTooltip": "",
+                "edit": {
+                  "editor": {
+                    "type": "string"
+                  },
+                  "enabled": false,
+                  "permission": {
+                    "mode": "",
+                    "userRole": []
+                  }
+                },
+                "enabled": true,
+                "field": {
+                  "name": "phrases.keyword",
+                  "source": "A"
+                },
+                "fileCell": {
+                  "size": "md",
+                  "text": "",
+                  "variant": "primary"
+                },
+                "filter": {
+                  "enabled": false,
+                  "mode": "client",
+                  "variable": ""
+                },
+                "footer": [],
+                "gauge": {
+                  "mode": "basic",
+                  "valueDisplayMode": "text",
+                  "valueSize": 14
+                },
+                "group": false,
+                "label": "",
+                "newRowEdit": {
+                  "editor": {
+                    "type": "string"
+                  },
+                  "enabled": false
+                },
+                "objectId": "",
+                "pin": "",
+                "preformattedStyle": false,
+                "scale": "auto",
+                "showingRows": 20,
+                "sort": {
+                  "descFirst": false,
+                  "enabled": false
+                },
+                "type": "auto"
+              },
+              {
+                "aggregation": "none",
+                "appearance": {
+                  "alignment": "start",
+                  "background": {
+                    "applyToRow": false
+                  },
+                  "colors": {},
+                  "header": {
+                    "fontSize": "md"
+                  },
+                  "width": {
+                    "auto": true,
+                    "min": 20,
+                    "value": 100
+                  },
+                  "wrap": true
+                },
+                "columnTooltip": "",
+                "edit": {
+                  "editor": {
+                    "type": "string"
+                  },
+                  "enabled": false,
+                  "permission": {
+                    "mode": "",
+                    "userRole": []
+                  }
+                },
+                "enabled": true,
+                "field": {
+                  "name": "Count",
+                  "source": "A"
+                },
+                "fileCell": {
+                  "size": "md",
+                  "text": "",
+                  "variant": "primary"
+                },
+                "filter": {
+                  "enabled": false,
+                  "mode": "client",
+                  "variable": ""
+                },
+                "footer": [],
+                "gauge": {
+                  "mode": "basic",
+                  "valueDisplayMode": "text",
+                  "valueSize": 14
+                },
+                "group": false,
+                "label": "",
+                "newRowEdit": {
+                  "editor": {
+                    "type": "string"
+                  },
+                  "enabled": false
+                },
+                "objectId": "",
+                "pin": "",
+                "preformattedStyle": false,
+                "scale": "auto",
+                "showingRows": 20,
+                "sort": {
+                  "descFirst": false,
+                  "enabled": false
+                },
+                "type": "auto"
+              }
+            ],
+            "name": "media",
+            "pagination": {
+              "defaultPageSize": 10,
+              "enabled": true,
+              "mode": "client"
+            },
+            "rowHighlight": {
+              "backgroundColor": "transparent",
+              "columnId": "",
+              "enabled": false,
+              "scrollTo": "",
+              "smooth": false,
+              "variable": ""
+            },
+            "showHeader": true,
+            "stripedRows": false,
+            "update": {
+              "datasource": "",
+              "payload": {}
+            }
+          }
+        ],
+        "tabsSorting": false,
+        "toolbar": {
+          "alignment": "left",
+          "export": false,
+          "exportFormats": []
+        }
+      },
+      "pluginVersion": "3.4.0",
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "phrases.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "20"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "_exists_:fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND -sentiment.keyword:negatif AND (-phrases:\"live streaming\") AND (-phrases:\"portal berita\") AND (-phrases:\"divisi humas polri\")  AND ${Lucene:raw} AND phrases:[* TO *]",
+          "refId": "A",
+          "timeField": "published"
+        }
+      ],
+      "title": "Sentimen Positif dan Netral dalam Berita",
+      "type": "volkovlabs-table-panel"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "description": "Total sentimen dari berita dan sosial media -- post dan komentar -- yang berkaitan",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "positif"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "green",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "netral"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "super-light-blue",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "negatif"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "red",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 6,
+        "x": 11,
+        "y": 11
+      },
+      "id": 115,
+      "options": {
+        "displayLabels": [
+          "value"
+        ],
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "values": [
+            "percent"
+          ]
+        },
+        "pieType": "donut",
+        "reduceOptions": {
+          "calcs": [
+            "sum"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.0.0",
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "sentiment.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "hide": false,
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "_exists_: fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND ${Lucene:raw} ",
+          "refId": "A",
+          "timeField": "created"
+        },
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "sentiment.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "ef03cmih7z8cgc"
+          },
+          "hide": false,
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "${Lucene:raw} ",
+          "refId": "B",
+          "timeField": "created_at_readable"
+        },
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "sentiment.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "cf1j2wb35p6v4b"
+          },
+          "hide": false,
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "${Lucene:raw} ",
+          "refId": "C",
+          "timeField": "created_comment_at"
+        },
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "sentiment.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "cf1l9ovcif37ka"
+          },
+          "hide": false,
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "${Lucene:raw} ",
+          "refId": "D",
+          "timeField": "published"
+        },
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "sentiment.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "aezxsqx4a51c0b"
+          },
+          "hide": false,
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "${Lucene:raw} ",
+          "refId": "E",
+          "timeField": "published"
+        }
+      ],
+      "title": "Sentimen Berita dan Sosial Media",
+      "transformations": [
+        {
+          "id": "concatenate",
+          "options": {
+            "frameNameLabel": "frame",
+            "frameNameMode": "drop"
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Penjumlahan",
+            "binary": {
+              "left": {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Count 1"
+                }
+              },
+              "right": {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Count 2"
+                }
+              }
+            },
+            "cumulative": {
+              "field": "Count 1",
+              "reducer": "sum"
+            },
+            "mode": "reduceRow",
+            "reduce": {
+              "include": [
+                "Count 1",
+                "Count 2",
+                "Count 3"
+              ],
+              "reducer": "sum"
+            },
+            "replaceFields": false
+          }
+        },
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "Count 1": {
+                "aggregations": []
+              },
+              "Penjumlahan": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "sentiment.keyword": {
+                "aggregations": []
+              },
+              "sentiment.keyword 1": {
+                "aggregations": [],
+                "operation": "groupby"
+              }
+            }
+          }
+        }
+      ],
+      "type": "piechart"
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "5S3tfPKIz"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-BlYlRd"
+          },
+          "fieldMinMax": false,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "phrases.keyword"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Kata kunci"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Count"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Jumlah"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Jumlah"
+            },
+            "properties": []
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 7,
+        "x": 17,
+        "y": 11
+      },
+      "id": 127,
+      "options": {
+        "columnManagerCustomIcon": "",
+        "columnManagerNativeIcon": "table",
+        "externalExport": {
+          "enabled": false,
+          "request": {
+            "datasource": "",
+            "payload": {}
+          }
+        },
+        "isColumnManagerAvailable": false,
+        "isColumnManagerShowCustomIcon": false,
+        "nestedObjects": [],
+        "openColumnManagerMode": "group",
+        "saveUserPreference": false,
+        "showFiltersInColumnManager": false,
+        "showSortingInColumnManager": false,
+        "tables": [
+          {
+            "actionsColumnConfig": {
+              "alignment": "start",
+              "fontSize": "md",
+              "label": "",
+              "width": {
+                "auto": false,
+                "value": 100
+              }
+            },
+            "addRow": {
+              "enabled": true,
+              "permission": {
+                "mode": "userRole",
+                "userRole": []
+              },
+              "request": {
+                "datasource": "",
+                "payload": {}
+              }
+            },
+            "deleteRow": {
+              "enabled": false,
+              "permission": {
+                "mode": "",
+                "userRole": []
+              },
+              "request": {
+                "datasource": "",
+                "payload": {}
+              }
+            },
+            "expanded": true,
+            "highlightRowsOnHover": false,
+            "items": [
+              {
+                "aggregation": "none",
+                "appearance": {
+                  "alignment": "start",
+                  "background": {
+                    "applyToRow": false
+                  },
+                  "colors": {},
+                  "header": {
+                    "fontSize": "md"
+                  },
+                  "width": {
+                    "auto": true,
+                    "min": 20,
+                    "value": 100
+                  },
+                  "wrap": true
+                },
+                "columnTooltip": "",
+                "edit": {
+                  "editor": {
+                    "type": "string"
+                  },
+                  "enabled": false,
+                  "permission": {
+                    "mode": "",
+                    "userRole": []
+                  }
+                },
+                "enabled": true,
+                "field": {
+                  "name": "phrases.keyword",
+                  "source": "A"
+                },
+                "fileCell": {
+                  "size": "md",
+                  "text": "",
+                  "variant": "primary"
+                },
+                "filter": {
+                  "enabled": false,
+                  "mode": "client",
+                  "variable": ""
+                },
+                "footer": [],
+                "gauge": {
+                  "mode": "basic",
+                  "valueDisplayMode": "text",
+                  "valueSize": 14
+                },
+                "group": false,
+                "label": "",
+                "newRowEdit": {
+                  "editor": {
+                    "type": "string"
+                  },
+                  "enabled": false
+                },
+                "objectId": "",
+                "pin": "",
+                "preformattedStyle": false,
+                "scale": "auto",
+                "showingRows": 20,
+                "sort": {
+                  "descFirst": false,
+                  "enabled": false
+                },
+                "type": "auto"
+              },
+              {
+                "aggregation": "none",
+                "appearance": {
+                  "alignment": "start",
+                  "background": {
+                    "applyToRow": false
+                  },
+                  "colors": {},
+                  "header": {
+                    "fontSize": "md"
+                  },
+                  "width": {
+                    "auto": true,
+                    "min": 20,
+                    "value": 100
+                  },
+                  "wrap": true
+                },
+                "columnTooltip": "",
+                "edit": {
+                  "editor": {
+                    "type": "string"
+                  },
+                  "enabled": false,
+                  "permission": {
+                    "mode": "",
+                    "userRole": []
+                  }
+                },
+                "enabled": true,
+                "field": {
+                  "name": "Count",
+                  "source": "A"
+                },
+                "fileCell": {
+                  "size": "md",
+                  "text": "",
+                  "variant": "primary"
+                },
+                "filter": {
+                  "enabled": false,
+                  "mode": "client",
+                  "variable": ""
+                },
+                "footer": [],
+                "gauge": {
+                  "mode": "basic",
+                  "valueDisplayMode": "text",
+                  "valueSize": 14
+                },
+                "group": false,
+                "label": "",
+                "newRowEdit": {
+                  "editor": {
+                    "type": "string"
+                  },
+                  "enabled": false
+                },
+                "objectId": "",
+                "pin": "",
+                "preformattedStyle": false,
+                "scale": "auto",
+                "showingRows": 20,
+                "sort": {
+                  "descFirst": false,
+                  "enabled": false
+                },
+                "type": "auto"
+              }
+            ],
+            "name": "media",
+            "pagination": {
+              "defaultPageSize": 10,
+              "enabled": true,
+              "mode": "client"
+            },
+            "rowHighlight": {
+              "backgroundColor": "transparent",
+              "columnId": "",
+              "enabled": false,
+              "scrollTo": "",
+              "smooth": false,
+              "variable": ""
+            },
+            "showHeader": true,
+            "stripedRows": false,
+            "update": {
+              "datasource": "",
+              "payload": {}
+            }
+          }
+        ],
+        "tabsSorting": false,
+        "toolbar": {
+          "alignment": "left",
+          "export": false,
+          "exportFormats": []
+        }
+      },
+      "pluginVersion": "3.4.0",
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "phrases.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "20"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "_exists_:fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:negatif AND (-phrases:\"divisi humas polri\") AND ${Lucene:raw} AND phrases:[* TO *]",
+          "refId": "A",
+          "timeField": "published"
+        }
+      ],
+      "title": "Sentimen Negatif dalam Berita",
+      "type": "volkovlabs-table-panel"
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "5S3tfPKIz"
+      },
+      "description": "Klasifikasi berita dalam xplore, top 5",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 70,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 7,
+        "x": 0,
+        "y": 17
+      },
+      "id": 116,
+      "options": {
+        "barRadius": 0.15,
+        "barWidth": 0.72,
+        "colorByField": "Count",
+        "fullHighlight": false,
+        "groupWidth": 0.7,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "orientation": "horizontal",
+        "showValue": "never",
+        "stacking": "none",
+        "text": {},
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        },
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 0
+      },
+      "pluginVersion": "12.0.0",
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "topic.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "5"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "_exists_: fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND ${Lucene:raw} ",
+          "refId": "A",
+          "timeField": "created"
+        }
+      ],
+      "title": "Top 5 Topik Berita",
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "5S3tfPKIz"
+      },
+      "description": "Nama yg dideteksi dalam berita, menggunakan NER (named entity recognition) berbasis deep learning.\nhttps://ejournal.undip.ac.id/index.php/jsinbis/article/view/65126 ",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic-by-name"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 70,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 9,
+        "x": 7,
+        "y": 17
+      },
+      "id": 121,
+      "options": {
+        "barRadius": 0.15,
+        "barWidth": 0.72,
+        "colorByField": "Count",
+        "fullHighlight": false,
+        "groupWidth": 0.7,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "stacking": "none",
+        "text": {},
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        },
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 0
+      },
+      "pluginVersion": "12.0.0",
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "ners.person.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "5"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "_exists_: fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND -ners.person.keyword:anjang AND ${Lucene:raw} ",
+          "refId": "A",
+          "timeField": "created"
+        }
+      ],
+      "title": "Top 5 Nama",
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "5S3tfPKIz"
+      },
+      "description": "Organisasi yg dideteksi dalam berita, menggunakan NER (named entity recognition) berbasis deep learning.\nhttps://ejournal.undip.ac.id/index.php/jsinbis/article/view/65126 ",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "fillOpacity": 70,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 16,
+        "y": 17
+      },
+      "id": 117,
+      "options": {
+        "barRadius": 0.15,
+        "barWidth": 0.72,
+        "colorByField": "Count",
+        "fullHighlight": false,
+        "groupWidth": 0.7,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "orientation": "horizontal",
+        "showValue": "never",
+        "stacking": "none",
+        "text": {},
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        },
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 0
+      },
+      "pluginVersion": "12.0.0",
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "ners.organization.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "5"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "_exists_: fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND ${Lucene:raw} ",
+          "refId": "A",
+          "timeField": "created"
+        }
+      ],
+      "title": "Top 5 Organisasi",
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "5S3tfPKIz"
+      },
+      "description": "Kata kunci dalam berita, berikut listnya",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "link.keyword"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "",
+                    "url": "${__value.raw}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "link"
+            },
+            "properties": []
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "judul"
+            },
+            "properties": []
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "kata kunci"
+            },
+            "properties": []
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 23
+      },
+      "id": 82,
+      "options": {
+        "columnManagerCustomIcon": "",
+        "columnManagerNativeIcon": "table",
+        "externalExport": {
+          "enabled": false,
+          "request": {
+            "datasource": "",
+            "payload": {}
+          }
+        },
+        "isColumnManagerAvailable": false,
+        "isColumnManagerShowCustomIcon": false,
+        "nestedObjects": [],
+        "openColumnManagerMode": "group",
+        "saveUserPreference": false,
+        "showFiltersInColumnManager": true,
+        "showSortingInColumnManager": false,
+        "tables": [
+          {
+            "actionsColumnConfig": {
+              "alignment": "start",
+              "fontSize": "md",
+              "label": "",
+              "width": {
+                "auto": false,
+                "value": 100
+              }
+            },
+            "addRow": {
+              "enabled": false,
+              "permission": {
+                "mode": "",
+                "userRole": []
+              },
+              "request": {
+                "datasource": "",
+                "payload": {}
+              }
+            },
+            "deleteRow": {
+              "enabled": false,
+              "permission": {
+                "mode": "",
+                "userRole": []
+              },
+              "request": {
+                "datasource": "",
+                "payload": {}
+              }
+            },
+            "expanded": true,
+            "highlightRowsOnHover": false,
+            "items": [
+              {
+                "aggregation": "none",
+                "appearance": {
+                  "alignment": "start",
+                  "background": {
+                    "applyToRow": false
+                  },
+                  "colors": {},
+                  "header": {
+                    "fontSize": "md"
+                  },
+                  "width": {
+                    "auto": true,
+                    "min": 20,
+                    "value": 100
+                  },
+                  "wrap": true
+                },
+                "columnTooltip": "",
+                "edit": {
+                  "editor": {
+                    "type": "string"
+                  },
+                  "enabled": false,
+                  "permission": {
+                    "mode": "",
+                    "userRole": []
+                  }
+                },
+                "enabled": true,
+                "field": {
+                  "name": "phrases.keyword",
+                  "source": "A"
+                },
+                "fileCell": {
+                  "size": "md",
+                  "text": "",
+                  "variant": "primary"
+                },
+                "filter": {
+                  "enabled": false,
+                  "mode": "client",
+                  "variable": ""
+                },
+                "footer": [],
+                "gauge": {
+                  "mode": "basic",
+                  "valueDisplayMode": "text",
+                  "valueSize": 14
+                },
+                "group": false,
+                "label": "",
+                "newRowEdit": {
+                  "editor": {
+                    "type": "string"
+                  },
+                  "enabled": false
+                },
+                "objectId": "",
+                "pin": "",
+                "preformattedStyle": false,
+                "scale": "auto",
+                "showingRows": 20,
+                "sort": {
+                  "descFirst": false,
+                  "enabled": false
+                },
+                "type": "auto"
+              },
+              {
+                "aggregation": "none",
+                "appearance": {
+                  "alignment": "start",
+                  "background": {
+                    "applyToRow": false
+                  },
+                  "colors": {},
+                  "header": {
+                    "fontSize": "md"
+                  },
+                  "width": {
+                    "auto": true,
+                    "min": 20,
+                    "value": 100
+                  },
+                  "wrap": true
+                },
+                "columnTooltip": "",
+                "edit": {
+                  "editor": {
+                    "type": "string"
+                  },
+                  "enabled": false,
+                  "permission": {
+                    "mode": "",
+                    "userRole": []
+                  }
+                },
+                "enabled": true,
+                "field": {
+                  "name": "title.keyword",
+                  "source": "A"
+                },
+                "fileCell": {
+                  "size": "md",
+                  "text": "",
+                  "variant": "primary"
+                },
+                "filter": {
+                  "enabled": false,
+                  "mode": "client",
+                  "variable": ""
+                },
+                "footer": [],
+                "gauge": {
+                  "mode": "basic",
+                  "valueDisplayMode": "text",
+                  "valueSize": 14
+                },
+                "group": false,
+                "label": "",
+                "newRowEdit": {
+                  "editor": {
+                    "type": "string"
+                  },
+                  "enabled": false
+                },
+                "objectId": "",
+                "pin": "",
+                "preformattedStyle": false,
+                "scale": "auto",
+                "showingRows": 20,
+                "sort": {
+                  "descFirst": false,
+                  "enabled": false
+                },
+                "type": "auto"
+              },
+              {
+                "aggregation": "none",
+                "appearance": {
+                  "alignment": "start",
+                  "background": {
+                    "applyToRow": false
+                  },
+                  "colors": {},
+                  "header": {
+                    "fontSize": "md"
+                  },
+                  "width": {
+                    "auto": true,
+                    "min": 20,
+                    "value": 100
+                  },
+                  "wrap": true
+                },
+                "columnTooltip": "",
+                "edit": {
+                  "editor": {
+                    "type": "string"
+                  },
+                  "enabled": false,
+                  "permission": {
+                    "mode": "",
+                    "userRole": []
+                  }
+                },
+                "enabled": true,
+                "field": {
+                  "name": "sentiment.keyword",
+                  "source": "A"
+                },
+                "fileCell": {
+                  "size": "md",
+                  "text": "",
+                  "variant": "primary"
+                },
+                "filter": {
+                  "enabled": false,
+                  "mode": "client",
+                  "variable": ""
+                },
+                "footer": [],
+                "gauge": {
+                  "mode": "basic",
+                  "valueDisplayMode": "text",
+                  "valueSize": 14
+                },
+                "group": false,
+                "label": "",
+                "newRowEdit": {
+                  "editor": {
+                    "type": "string"
+                  },
+                  "enabled": false
+                },
+                "objectId": "",
+                "pin": "",
+                "preformattedStyle": false,
+                "scale": "auto",
+                "showingRows": 20,
+                "sort": {
+                  "descFirst": false,
+                  "enabled": false
+                },
+                "type": "auto"
+              },
+              {
+                "aggregation": "none",
+                "appearance": {
+                  "alignment": "start",
+                  "background": {
+                    "applyToRow": false
+                  },
+                  "colors": {},
+                  "header": {
+                    "fontSize": "md"
+                  },
+                  "width": {
+                    "auto": true,
+                    "min": 20,
+                    "value": 100
+                  },
+                  "wrap": true
+                },
+                "columnTooltip": "",
+                "edit": {
+                  "editor": {
+                    "type": "string"
+                  },
+                  "enabled": false,
+                  "permission": {
+                    "mode": "",
+                    "userRole": []
+                  }
+                },
+                "enabled": true,
+                "field": {
+                  "name": "link.keyword",
+                  "source": "A"
+                },
+                "fileCell": {
+                  "size": "md",
+                  "text": "",
+                  "variant": "primary"
+                },
+                "filter": {
+                  "enabled": false,
+                  "mode": "client",
+                  "variable": ""
+                },
+                "footer": [],
+                "gauge": {
+                  "mode": "basic",
+                  "valueDisplayMode": "text",
+                  "valueSize": 14
+                },
+                "group": false,
+                "label": "",
+                "newRowEdit": {
+                  "editor": {
+                    "type": "string"
+                  },
+                  "enabled": false
+                },
+                "objectId": "",
+                "pin": "",
+                "preformattedStyle": false,
+                "scale": "auto",
+                "showingRows": 20,
+                "sort": {
+                  "descFirst": false,
+                  "enabled": false
+                },
+                "type": "auto"
+              }
+            ],
+            "name": "Kunci",
+            "pagination": {
+              "defaultPageSize": 10,
+              "enabled": true,
+              "mode": "client"
+            },
+            "rowHighlight": {
+              "columnId": "A:phrases.keyword",
+              "enabled": false,
+              "scrollTo": "",
+              "smooth": true,
+              "variable": "Sentimen"
+            },
+            "showHeader": true,
+            "stripedRows": false,
+            "update": {
+              "datasource": "",
+              "payload": {}
+            }
+          }
+        ],
+        "tabsSorting": false,
+        "toolbar": {
+          "alignment": "left",
+          "export": false,
+          "exportFormats": [
+            "csv"
+          ]
+        }
+      },
+      "pluginVersion": "3.4.0",
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "phrases.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "30"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "link.keyword",
+              "id": "7",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "title.keyword",
+              "id": "9",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "1"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "sentiment.keyword",
+              "id": "10",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "_exists_:fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND (-phrases:\"live streaming\") AND (-phrases:portal) AND (-phrases:berita)  AND (-phrases:\"divisi humas polri\") AND (-phrases:Value) AND jenis:mainstream AND ${Lucene:raw} ",
+          "refId": "A",
+          "timeField": "created"
+        }
+      ],
+      "timeFrom": "7d",
+      "title": "Kata Kunci dalam Berita",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true
+            },
+            "includeByName": {},
+            "indexByName": {
+              "Count": 5,
+              "link.keyword": 4,
+              "phrases.keyword": 0,
+              "sentiment.keyword": 2,
+              "title.keyword": 1,
+              "topic.keyword": 3
+            },
+            "renameByName": {
+              "Count": "jumlah",
+              "emotion.keyword": "emotion",
+              "link.keyword": "link",
+              "ners.organization.keyword": "organisasi",
+              "phrases.keyword": "kata kunci",
+              "sentiment.keyword": "sentiment",
+              "site.keyword": "outlet",
+              "summary.keyword": "ringkasan",
+              "title.keyword": "judul",
+              "topic.keyword": "topik"
+            }
+          }
+        }
+      ],
+      "type": "volkovlabs-table-panel"
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "5S3tfPKIz"
+      },
+      "description": "Kata kunci/isu dalam berita. Dideteksi menggunakan model transformer LazarusNLP https://huggingface.co/LazarusNLP/all-indo-e5-small-v4",
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 0,
+        "y": 32
+      },
+      "id": 124,
+      "options": {
+        "series_index": 0,
+        "wordCloudOptions": {
+          "deterministic": true,
+          "enableTooltip": true,
+          "fontFamily": "arial",
+          "fontSizes": [
+            10,
+            40
+          ],
+          "padding": 1,
+          "rotationAngles": [
+            0,
+            0
+          ],
+          "rotations": 2,
+          "scale": "sqrt",
+          "spiral": "archimedean",
+          "transitionDuration": 800
+        }
+      },
+      "pluginVersion": "1.2.11",
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "phrases.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "_count",
+                "size": "15"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "_exists_:fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND -sentiment.keyword:negatif AND (-phrases:\"live streaming\") AND (-phrases:\"portal berita\") AND (-phrases:\"divisi humas polri\")  AND (-phrases:\"bengkayang\") AND -phrases:tag AND  ${Lucene:raw} AND phrases:[* TO *]",
+          "refId": "A",
+          "timeField": "created"
+        }
+      ],
+      "title": "Kata Kunci atau Isu dalam Berita",
+      "type": "magnesium-wordcloud-panel"
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "5S3tfPKIz"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 8,
+        "y": 32
+      },
+      "id": 122,
+      "options": {
+        "baidu": {
+          "callback": "bmapReady",
+          "key": ""
+        },
+        "editor": {
+          "format": "auto"
+        },
+        "editorMode": "visual",
+        "gaode": {
+          "key": "",
+          "plugin": "AMap.Scale,AMap.ToolBar"
+        },
+        "getOption": "const series = context.panel.data.series.map((s) => {\n  const sData = s.fields.find((f) => f.type === 'number').values.buffer || s.fields.find((f) => f.type === 'number').values;\n  const sTime = s.fields.find((f) => f.type === 'time').values.buffer || s.fields.find((f) => f.type === 'time').values;\n  \n  return {\n    name: s.refId,\n    type: 'line',\n    showSymbol: false,\n    areaStyle: {\n      opacity: 0.1,\n    },\n    lineStyle: {\n      width: 1,\n    },\n    data: sData.map((d, i) => [sTime[i], d.toFixed(2)]),\n  };\n});\n\n/**\n * Enable Data Zoom by default\n */\nsetTimeout(() => context.panel.chart.dispatchAction({\n  type: 'takeGlobalCursor',\n  key: 'dataZoomSelect',\n  dataZoomSelectActive: true,\n}), 500);\n\n/**\n * Update Time Range on Zoom\n */\ncontext.panel.chart.on('datazoom', function (params) {\n  const startValue = params.batch[0]?.startValue;\n  const endValue = params.batch[0]?.endValue;\n  locationService.partial({ from: startValue, to: endValue });\n});\n\nreturn {\n  backgroundColor: 'transparent',\n  tooltip: {\n    trigger: 'axis',\n  },\n  legend: {\n    left: '0',\n    bottom: '0',\n    data: context.panel.data.series.map((s) => s.refId),\n    textStyle: {\n      color: 'rgba(128, 128, 128, .9)',\n    },\n  },\n  toolbox: {\n    feature: {\n      dataZoom: {\n        yAxisIndex: 'none',\n        icon: {\n          zoom: 'path://',\n          back: 'path://',\n        },\n      },\n      saveAsImage: {},\n    }\n  },\n  xAxis: {\n    type: 'time',\n  },\n  yAxis: {\n    type: 'value',\n    min: 'dataMin',\n  },\n  grid: {\n    left: '2%',\n    right: '2%',\n    top: '2%',\n    bottom: 24,\n    containLabel: true,\n  },\n  series,\n};",
+        "google": {
+          "callback": "gmapReady",
+          "key": ""
+        },
+        "map": "none",
+        "renderer": "canvas",
+        "themeEditor": {
+          "config": "{}",
+          "name": "default"
+        },
+        "visualEditor": {
+          "code": "var nodes = [];\nvar link = [];\nvar conodes = [];\n\nfunction scaleValue(value) {\n  const inMin = 100; const inMax = 2000; const outMin = 8; const outMax = 20;\n  return ((value - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;\n}\n\ncontext.panel.data.series.map((s) => {\n  if (s.refId === \"A\") {\n    const personMain = s.fields.find((f) => f.name === \"ners.person.keyword\");\n    const countMain = s.fields.find((f) => f.name === \"Count\");\n    const persons = personMain.values;\n    const count = countMain.values;\n\n    conodes = persons.map((person, index) => ({\n      name: person,\n      value: count[index],\n      symbolSize: scaleValue(count[index]),\n      id: person         // Add id property for Louvain\n    }));\n  }\n\n  if (s.refId === \"B\") {\n    const personField = s.fields.find((f) => f.name === \"ners.person.keyword\");\n    const orgField = s.fields.find((f) => f.name === \"ners.organization.keyword\");\n    const countField = s.fields.find((f) => f.name === \"Count\");\n    const linkField = s.fields.find((f) => f.name === \"link.keyword\");\n\n    const personf = personField.values;\n    const organization = orgField.values;\n    const count = countField.values;\n    const linkf = linkField.values;\n\n    const orgnode = organization.map((person, index) => ({\n      name: person,\n      value: count[index],\n      symbolSize: scaleValue(count[index]),\n      id: person        // Add id property for Louvain\n    }));\n\n    const combined = [...conodes, ...orgnode];\n\n    nodes = combined.filter((node, index, self) =>\n      index === self.findIndex((n) => n.name === node.name)\n    ).map(n => ({ ...n, id: n.name }));   // Ensure every node has id\n\n    link = personf.map((person, index) => ({\n      source: person,\n      target: organization[index],\n      value: linkf[index]\n    }));\n  }\n});\n\n// === Louvain API integration starts here ===\nfetch(\"https://apilouvain.pustakadata.id/louvain\", {    // Change URL if needed!\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({ nodes: nodes.map(n => ({ id: n.id })), edges: link })\n})\n  .then(resp => resp.json())\n  .then(partition => {\n    // partition: { node_id: community_id, ... }\n    const categoryMap = {};\n    let idx = 0;\n    const categories = [];\n    const echartsNodes = nodes.map(n => {\n      const comm = partition[n.id];\n      if (!(comm in categoryMap)) {\n        categoryMap[comm] = idx++;\n        categories.push({ name: \"Community \" + comm });\n      }\n      return {\n        ...n,\n        category: categoryMap[comm]\n      };\n    });\n\n    context.panel.chart.setOption({\n      tooltip: {},\n      series: [\n        {\n          type: 'graph',\n          layout: 'force',\n          data: echartsNodes,\n          edges: link,\n          roam: true,\n          draggable: true,\n          categories: categories,\n          label: {\n            show: true,\n            position: 'right',\n            formatter: '{b}'\n          },\n          labelLayout: {\n            hideOverlap: true\n          },\n          scaleLimit: {\n            min: 1,\n            max: 20\n          },\n          lineStyle: {\n            color: 'source',\n            curveness: 0.1\n          },\n          force: {\n            repulsion: 40,\n            gravity: 0.2,\n            edgeLength: [20, 40],\n            layoutAnimation: true\n          },\n          emphasis: {\n            focus: 'adjacency',\n            lineStyle: {\n              width: 10\n            }\n          }\n        }\n      ]\n    });\n  })\n  .catch(err => {\n    context.panel.chart.setOption({\n      title: { text: \"Louvain API error\" },\n      series: []\n    });\n    console.error(\"Louvain API error:\", err);\n  });\n\n// === No 'return' here, because we use context.panel.chart.setOption() asynchronously! ===\n",
+          "dataset": [],
+          "series": []
+        }
+      },
+      "pluginVersion": "7.1.0",
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "ners.person.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "20"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "_exists_: fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND -ners.person.keyword:anjang ${Lucene:raw} ",
+          "refId": "A",
+          "timeField": "created"
+        },
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "ners.person.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "20"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "ners.organization.keyword",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "link.keyword",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "hide": false,
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "_exists_: fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND ${Lucene:raw} ",
+          "refId": "B",
+          "timeField": "published"
+        }
+      ],
+      "title": "Network Organisasi dan Orang",
+      "type": "volkovlabs-echarts-panel"
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "5S3tfPKIz"
+      },
+      "description": "Mayoritas emosi (netral) dikecualikan dalam statistik ini.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "mappings": []
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 16,
+        "y": 32
+      },
+      "id": 114,
+      "options": {
+        "displayLabels": [],
+        "legend": {
+          "displayMode": "list",
+          "placement": "right",
+          "showLegend": true,
+          "values": [
+            "percent"
+          ]
+        },
+        "pieType": "pie",
+        "reduceOptions": {
+          "calcs": [
+            "sum"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.0.0",
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "emotion.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "0"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "_exists_: fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND -emotion.keyword:Neutral AND ${Lucene:raw} ",
+          "refId": "A",
+          "timeField": "created"
+        }
+      ],
+      "title": "Emosi non Netral dalam Berita",
+      "type": "piechart"
+    },
+    {
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 0,
+        "y": 39
+      },
+      "id": 131,
+      "libraryPanel": {
+        "name": "Top Engagement Instagram Post",
+        "uid": "cf7irbndh7p4wb"
+      },
+      "title": "Top Engagement Instagram Post",
+      "type": "library-panel-ref"
+    },
+    {
+      "datasource": {
+        "type": "elasticsearch",
+        "uid": "ef03cmih7z8cgc"
+      },
+      "description": "Node is the commenting user and post being commented. Edge: comment",
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 12,
+        "x": 12,
+        "y": 39
+      },
+      "id": 133,
+      "options": {
+        "baidu": {
+          "callback": "bmapReady",
+          "key": ""
+        },
+        "editor": {
+          "format": "auto"
+        },
+        "editorMode": "code",
+        "gaode": {
+          "key": "",
+          "plugin": "AMap.Scale,AMap.ToolBar"
+        },
+        "getOption": "var nodes = [];\nvar link = [];\nvar conodes = [];\n\nlet buzzValues = [];\nlet countbuzzValues = [];\n\nfunction scaleValue(value) {\n  const inMin = 100, inMax = 700, outMin = 8, outMax = 25;\n  return ((value - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin;\n}\n\n// Use ECharts default palette for communities/colors\nconst palette = [\n  '#5470C6', '#91CC75', '#FAC858', '#EE6666', '#73C0DE',\n  '#3BA272', '#FC8452', '#9A60B4', '#EA7CCC'\n];\n\n// === EXTRACT DATA ===\ncontext.panel.data.series.map((s) => {\n  if (s.refId === \"A\") {\n    const personMain = s.fields.find((f) => f.name === \"user.username.keyword\");\n    const countMain = s.fields.find((f) => f.name === \"Count\");\n    const persons = personMain.values;\n    const count = countMain.values;\n    conodes = persons.map((person, index) => ({\n      name: person,\n      value: count[index],\n      symbolSize: scaleValue(count[index]),\n      id: person\n    }));\n  }\n\n  if (s.refId === \"B\") {\n    const personField = s.fields.find((f) => f.name === \"user.username.keyword\");\n    const orgField = s.fields.find((f) => f.name === \"caption_parent.keyword\");\n    const countField = s.fields.find((f) => f.name === \"Count\");\n    const linkField = s.fields.find((f) => f.name === \"fulltext.keyword\");\n\n    const personf = personField.values;\n    const organization = orgField.values;\n    const count = countField.values;\n    const linkf = linkField.values;\n\n    const orgnode = organization.map((person, index) => ({\n      name: person,\n      value: count[index],\n      symbolSize: scaleValue(count[index]),\n      id: person\n    }));\n\n    const combined = [...conodes, ...orgnode];\n\n    nodes = combined.filter((node, index, self) =>\n      index === self.findIndex((n) => n.name === node.name)\n    ).map(n => ({ ...n, id: n.name }));\n\n    link = personf.map((person, index) => ({\n      source: person,\n      target: organization[index],\n      value: linkf[index]\n    }));\n  }\n\n  if (s.refId === \"C\") {\n    const buzzField = s.fields.find((f) => f.name === \"user.username.keyword\");\n    const countbuzzField = s.fields.find((f) => f.name === \"Count\");\n    if (buzzField && countbuzzField) {\n      buzzValues = Array.from(buzzField.values);\n      countbuzzValues = Array.from(countbuzzField.values);\n    }\n  }\n});\n\n// === Louvain API integration starts here ===\nfetch(\"https://apilouvain.pustakadata.id/louvain\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({ nodes: nodes.map(n => ({ id: n.id })), edges: link })\n})\n  .then(resp => resp.json())\n  .then(partition => {\n    // === Build ECharts nodes with community ===\n    const categoryMap = {};\n    let idx = 0;\n    const categories = [];\n    const echartsNodes = nodes.map(n => {\n      const comm = partition[n.id];\n      if (!(comm in categoryMap)) {\n        categoryMap[comm] = idx++;\n        categories.push({\n          name: \"Community \" + comm,\n          itemStyle: { color: palette[(idx - 1) % palette.length] }\n        });\n      }\n      return {\n        ...n,\n        category: categoryMap[comm]\n      };\n    });\n\n    // === Build user->node index map ===\n    const userToNodeIndex = {};\n    echartsNodes.forEach((n, i) => userToNodeIndex[n.name] = i);\n\n    // === Build a map from node id to community index (category) ===\n    const nodeIdToCommunity = {};\n    echartsNodes.forEach(n => {\n      nodeIdToCommunity[n.id] = n.category;\n    });\n\n    // === Build edges with color per source community ===\n    const coloredEdges = link.map(e => {\n      const commIdx = nodeIdToCommunity[e.source];\n      const commColor = categories[commIdx].itemStyle.color;\n      return {\n        ...e,\n        lineStyle: { color: commColor }\n      };\n    });\n\n    // === Build colored, clickable label for each buzz user ===\n    const graphicArr = [];\n    // Caption (judul)\n    graphicArr.push({\n      type: 'text',\n      left: 10,\n      top: 10,\n      z: 1000,\n      style: {\n        text: 'Top 10 User dan Jumlah Komentarnya:',\n        font: 'bold 13px sans-serif',\n        fill: '#222',\n        cursor: 'default'\n      }\n    });\n    buzzValues.forEach((user, i) => {\n      const node = echartsNodes.find(n => n.name === user);\n      const catIdx = node ? node.category : 0;\n      let color = categories[catIdx].itemStyle.color;\n      const nodeIndex = userToNodeIndex[user];\n      graphicArr.push({\n        type: 'text',\n        left: 10,\n        top: 34 + i * 15,   // spacing 15px, starts below caption\n        z: 1000,\n        style: {\n          text: `${user}: ${countbuzzValues[i]}`,\n          font: 'bold 11px sans-serif',\n          fill: color,\n          cursor: 'pointer'\n        },\n        onclick: function () {\n          setTimeout(() => {\n            context.panel.chart.dispatchAction({ type: 'focusAdjacency', seriesIndex: 0, dataIndex: nodeIndex });\n            context.panel.chart.dispatchAction({ type: 'showTip', seriesIndex: 0, dataIndex: nodeIndex });\n          }, 50);\n        }\n      });\n    });\n\n    // === Set chart option with graphic and colored edges ===\n    context.panel.chart.setOption({\n      tooltip: {},\n      graphic: graphicArr,\n      series: [\n        {\n          type: 'graph',\n          layout: 'force',\n          data: echartsNodes,\n          edges: coloredEdges,        // <<-- Use colored edges!\n          roam: true,\n          draggable: true,\n          categories: categories,\n          label: { show: false },\n          force: { repulsion: 30, gravity: 0.6, edgeLength: [10, 20], layoutAnimation: true },\n          emphasis: { focus: 'adjacency', lineStyle: { width: 5 }, itemStyle: { borderColor: '#000', borderWidth: 1 } }\n        }\n      ]\n    });\n  })\n  .catch(err => {\n    context.panel.chart.setOption({\n      title: { text: \"Louvain API error\" },\n      series: []\n    });\n    console.error(\"Louvain API error:\", err);\n  });\n\n// === No 'return' here, chart setOption is called asynchronously ===\n",
+        "google": {
+          "callback": "gmapReady",
+          "key": ""
+        },
+        "map": "none",
+        "renderer": "canvas",
+        "themeEditor": {
+          "config": "{}",
+          "name": "default"
+        },
+        "visualEditor": {
+          "code": "const options = {\n  // Build this dynamically after calculating community\n};\n\nPromise.all([\n  import(\"https://esm.sh/graphology@0.25.1\"),\n  import(\"https://esm.sh/graphology-communities-louvain@2.0.2\")\n]).then(([{ UndirectedGraph }, louvainModule]) => {\n  const louvain = louvainModule.default;\n\n  // --- EXAMPLE: Build graphology graph from your data (adapt as needed) ---\n\n  // Example edge list. Replace with your real query/data!\n  const nodes = [\n    { id: \"A\" }, { id: \"B\" }, { id: \"C\" }, { id: \"D\" }\n  ];\n  const edges = [\n    { source: \"A\", target: \"B\" },\n    { source: \"A\", target: \"C\" },\n    { source: \"B\", target: \"D\" }\n  ];\n\n  const graph = new UndirectedGraph();\n  nodes.forEach(n => graph.addNode(n.id));\n  edges.forEach(e => graph.addEdge(e.source, e.target));\n\n  // --- Louvain clustering ---\n  const communities = louvain(graph);\n\n  // Add 'community' attribute to nodes for ECharts category coloring\n  const categories = [];\n  const categoryMap = {};\n  let idx = 0;\n  const echartsNodes = nodes.map(n => {\n    let comm = communities[n.id];\n    if (!(comm in categoryMap)) {\n      categoryMap[comm] = idx++;\n      categories.push({ name: `Community ${comm}` });\n    }\n    return {\n      id: n.id,\n      name: n.id,\n      category: categoryMap[comm]\n    };\n  });\n\n  // Now, build your ECharts options\n  const echartsOption = {\n    title: { text: \"Louvain Communities (Dynamic JS)\" },\n    tooltip: {},\n    legend: [{ data: categories.map(c => c.name), left: \"left\" }],\n    series: [\n      {\n        type: \"graph\",\n        layout: \"force\",\n        data: echartsNodes,\n        edges: edges,\n        categories: categories,\n        roam: true,\n        label: { show: true, position: \"right\" },\n        force: { repulsion: 200 }\n      }\n    ]\n  };\n\n  // --- Set ECharts option!\n  context.panel.chart.setOption(echartsOption);\n});\n",
+          "dataset": [],
+          "series": []
+        }
+      },
+      "pluginVersion": "7.1.0",
+      "targets": [
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "user.username.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "30"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "ef03cmih7z8cgc"
+          },
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "${Lucene:raw} ",
+          "refId": "A",
+          "timeField": "created_at_readable"
+        },
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "user.username.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "30"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "caption_parent.keyword",
+              "id": "3",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "20"
+              },
+              "type": "terms"
+            },
+            {
+              "field": "fulltext.keyword",
+              "id": "4",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "1"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "ef03cmih7z8cgc"
+          },
+          "hide": false,
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "${Lucene:raw} ",
+          "refId": "B",
+          "timeField": "created_at_readable"
+        },
+        {
+          "alias": "",
+          "bucketAggs": [
+            {
+              "field": "user.username.keyword",
+              "id": "2",
+              "settings": {
+                "min_doc_count": "1",
+                "order": "desc",
+                "orderBy": "1",
+                "size": "10"
+              },
+              "type": "terms"
+            }
+          ],
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "ef03cmih7z8cgc"
+          },
+          "hide": false,
+          "metrics": [
+            {
+              "id": "1",
+              "type": "count"
+            }
+          ],
+          "query": "${Lucene:raw} ",
+          "refId": "C",
+          "timeField": "created_at_readable"
+        }
+      ],
+      "timeFrom": "20d",
+      "title": "Buzzer or Not?",
+      "type": "volkovlabs-echarts-panel"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 51
+      },
+      "id": 49,
+      "panels": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "description": "1. Jumlah organisasi (unique count) dalam berita\n2. Jumlah dari unique count K = kilo, ribu Mil = million, juta",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 3,
+            "w": 8,
+            "x": 0,
+            "y": 52
+          },
+          "id": 84,
+          "options": {
+            "colorMode": "none",
+            "graphMode": "none",
+            "justifyMode": "auto",
+            "orientation": "auto",
+            "percentChangeColorMode": "standard",
+            "reduceOptions": {
+              "calcs": [
+                "sum"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "text": {
+              "valueSize": 30
+            },
+            "textMode": "auto",
+            "wideLayout": true
+          },
+          "pluginVersion": "12.0.0",
+          "targets": [
+            {
+              "alias": "",
+              "bucketAggs": [
+                {
+                  "field": "ners.organization.keyword",
+                  "id": "2",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "order": "desc",
+                    "orderBy": "_count",
+                    "size": "0"
+                  },
+                  "type": "terms"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "5S3tfPKIz"
+              },
+              "hide": false,
+              "metrics": [
+                {
+                  "field": "ners.organization.keyword",
+                  "id": "1",
+                  "type": "cardinality"
+                }
+              ],
+              "query": "_exists_: fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND ${Lucene:raw} ",
+              "refId": "B",
+              "timeField": "published"
+            }
+          ],
+          "title": "Organisasi",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "description": "1. Keyword unik (unique count) dalam berita dgn  jumlah > 5\n2. Jumlah dari nama K = kilo, ribu Mil = million, juta",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 3,
+            "w": 16,
+            "x": 8,
+            "y": 52
+          },
+          "id": 129,
+          "options": {
+            "colorMode": "none",
+            "graphMode": "none",
+            "justifyMode": "auto",
+            "orientation": "auto",
+            "percentChangeColorMode": "standard",
+            "reduceOptions": {
+              "calcs": [
+                "sum"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showPercentChange": false,
+            "text": {
+              "valueSize": 30
+            },
+            "textMode": "auto",
+            "wideLayout": true
+          },
+          "pluginVersion": "12.0.0",
+          "targets": [
+            {
+              "alias": "",
+              "bucketAggs": [
+                {
+                  "field": "phrases.keyword",
+                  "id": "2",
+                  "settings": {
+                    "min_doc_count": "2",
+                    "order": "desc",
+                    "orderBy": "_count",
+                    "size": "0"
+                  },
+                  "type": "terms"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "5S3tfPKIz"
+              },
+              "hide": false,
+              "metrics": [
+                {
+                  "field": "phrases.keyword",
+                  "id": "1",
+                  "type": "cardinality"
+                }
+              ],
+              "query": "_exists_: fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND ${Lucene:raw} ",
+              "refId": "B",
+              "timeField": "published"
+            }
+          ],
+          "title": "Kata Kunci Unik",
+          "type": "stat"
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "description": "Organisasi influencer dalam berita, berikut listnya",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "link.keyword"
+                },
+                "properties": [
+                  {
+                    "id": "links",
+                    "value": [
+                      {
+                        "targetBlank": true,
+                        "title": "",
+                        "url": "${__value.raw}"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "judul"
+                },
+                "properties": []
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "jumlah"
+                },
+                "properties": []
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 24,
+            "x": 0,
+            "y": 55
+          },
+          "id": 120,
+          "options": {
+            "columnManagerCustomIcon": "",
+            "columnManagerNativeIcon": "table",
+            "externalExport": {
+              "enabled": false,
+              "request": {
+                "datasource": "",
+                "payload": {}
+              }
+            },
+            "isColumnManagerAvailable": false,
+            "isColumnManagerShowCustomIcon": false,
+            "nestedObjects": [],
+            "openColumnManagerMode": "group",
+            "saveUserPreference": false,
+            "showFiltersInColumnManager": false,
+            "showSortingInColumnManager": false,
+            "tables": [
+              {
+                "actionsColumnConfig": {
+                  "alignment": "start",
+                  "fontSize": "md",
+                  "label": "",
+                  "width": {
+                    "auto": false,
+                    "value": 100
+                  }
+                },
+                "addRow": {
+                  "enabled": false,
+                  "permission": {
+                    "mode": "",
+                    "userRole": []
+                  },
+                  "request": {
+                    "datasource": "",
+                    "payload": {}
+                  }
+                },
+                "deleteRow": {
+                  "enabled": false,
+                  "permission": {
+                    "mode": "",
+                    "userRole": []
+                  },
+                  "request": {
+                    "datasource": "",
+                    "payload": {}
+                  }
+                },
+                "expanded": false,
+                "highlightRowsOnHover": false,
+                "items": [
+                  {
+                    "aggregation": "none",
+                    "appearance": {
+                      "alignment": "start",
+                      "background": {
+                        "applyToRow": false
+                      },
+                      "colors": {},
+                      "header": {
+                        "fontSize": "md"
+                      },
+                      "width": {
+                        "auto": true,
+                        "min": 20,
+                        "value": 100
+                      },
+                      "wrap": true
+                    },
+                    "columnTooltip": "",
+                    "edit": {
+                      "editor": {
+                        "type": "string"
+                      },
+                      "enabled": false,
+                      "permission": {
+                        "mode": "",
+                        "userRole": []
+                      }
+                    },
+                    "enabled": true,
+                    "field": {
+                      "name": "ners.person.keyword",
+                      "source": "A"
+                    },
+                    "fileCell": {
+                      "size": "md",
+                      "text": "",
+                      "variant": "primary"
+                    },
+                    "filter": {
+                      "enabled": false,
+                      "mode": "client",
+                      "variable": ""
+                    },
+                    "footer": [],
+                    "gauge": {
+                      "mode": "basic",
+                      "valueDisplayMode": "text",
+                      "valueSize": 14
+                    },
+                    "group": false,
+                    "label": "",
+                    "newRowEdit": {
+                      "editor": {
+                        "type": "string"
+                      },
+                      "enabled": false
+                    },
+                    "objectId": "",
+                    "pin": "",
+                    "preformattedStyle": false,
+                    "scale": "auto",
+                    "showingRows": 20,
+                    "sort": {
+                      "descFirst": false,
+                      "enabled": false
+                    },
+                    "type": "auto"
+                  },
+                  {
+                    "aggregation": "none",
+                    "appearance": {
+                      "alignment": "start",
+                      "background": {
+                        "applyToRow": false
+                      },
+                      "colors": {},
+                      "header": {
+                        "fontSize": "md"
+                      },
+                      "width": {
+                        "auto": true,
+                        "min": 20,
+                        "value": 100
+                      },
+                      "wrap": true
+                    },
+                    "columnTooltip": "",
+                    "edit": {
+                      "editor": {
+                        "type": "string"
+                      },
+                      "enabled": false,
+                      "permission": {
+                        "mode": "",
+                        "userRole": []
+                      }
+                    },
+                    "enabled": true,
+                    "field": {
+                      "name": "title.keyword",
+                      "source": "A"
+                    },
+                    "fileCell": {
+                      "size": "md",
+                      "text": "",
+                      "variant": "primary"
+                    },
+                    "filter": {
+                      "enabled": false,
+                      "mode": "client",
+                      "variable": ""
+                    },
+                    "footer": [],
+                    "gauge": {
+                      "mode": "basic",
+                      "valueDisplayMode": "text",
+                      "valueSize": 14
+                    },
+                    "group": false,
+                    "label": "",
+                    "newRowEdit": {
+                      "editor": {
+                        "type": "string"
+                      },
+                      "enabled": false
+                    },
+                    "objectId": "",
+                    "pin": "",
+                    "preformattedStyle": false,
+                    "scale": "auto",
+                    "showingRows": 20,
+                    "sort": {
+                      "descFirst": false,
+                      "enabled": false
+                    },
+                    "type": "auto"
+                  },
+                  {
+                    "aggregation": "none",
+                    "appearance": {
+                      "alignment": "start",
+                      "background": {
+                        "applyToRow": false
+                      },
+                      "colors": {},
+                      "header": {
+                        "fontSize": "md"
+                      },
+                      "width": {
+                        "auto": true,
+                        "min": 20,
+                        "value": 100
+                      },
+                      "wrap": true
+                    },
+                    "columnTooltip": "",
+                    "edit": {
+                      "editor": {
+                        "type": "string"
+                      },
+                      "enabled": false,
+                      "permission": {
+                        "mode": "",
+                        "userRole": []
+                      }
+                    },
+                    "enabled": true,
+                    "field": {
+                      "name": "topic.keyword",
+                      "source": "A"
+                    },
+                    "fileCell": {
+                      "size": "md",
+                      "text": "",
+                      "variant": "primary"
+                    },
+                    "filter": {
+                      "enabled": false,
+                      "mode": "client",
+                      "variable": ""
+                    },
+                    "footer": [],
+                    "gauge": {
+                      "mode": "basic",
+                      "valueDisplayMode": "text",
+                      "valueSize": 14
+                    },
+                    "group": false,
+                    "label": "",
+                    "newRowEdit": {
+                      "editor": {
+                        "type": "string"
+                      },
+                      "enabled": false
+                    },
+                    "objectId": "",
+                    "pin": "",
+                    "preformattedStyle": false,
+                    "scale": "auto",
+                    "showingRows": 20,
+                    "sort": {
+                      "descFirst": false,
+                      "enabled": false
+                    },
+                    "type": "auto"
+                  },
+                  {
+                    "aggregation": "none",
+                    "appearance": {
+                      "alignment": "start",
+                      "background": {
+                        "applyToRow": false
+                      },
+                      "colors": {},
+                      "header": {
+                        "fontSize": "md"
+                      },
+                      "width": {
+                        "auto": true,
+                        "min": 20,
+                        "value": 100
+                      },
+                      "wrap": true
+                    },
+                    "columnTooltip": "",
+                    "edit": {
+                      "editor": {
+                        "type": "string"
+                      },
+                      "enabled": false,
+                      "permission": {
+                        "mode": "",
+                        "userRole": []
+                      }
+                    },
+                    "enabled": true,
+                    "field": {
+                      "name": "link.keyword",
+                      "source": "A"
+                    },
+                    "fileCell": {
+                      "size": "md",
+                      "text": "",
+                      "variant": "primary"
+                    },
+                    "filter": {
+                      "enabled": false,
+                      "mode": "client",
+                      "variable": ""
+                    },
+                    "footer": [],
+                    "gauge": {
+                      "mode": "basic",
+                      "valueDisplayMode": "text",
+                      "valueSize": 14
+                    },
+                    "group": false,
+                    "label": "",
+                    "newRowEdit": {
+                      "editor": {
+                        "type": "string"
+                      },
+                      "enabled": false
+                    },
+                    "objectId": "",
+                    "pin": "",
+                    "preformattedStyle": false,
+                    "scale": "auto",
+                    "showingRows": 20,
+                    "sort": {
+                      "descFirst": false,
+                      "enabled": false
+                    },
+                    "type": "auto"
+                  },
+                  {
+                    "aggregation": "none",
+                    "appearance": {
+                      "alignment": "start",
+                      "background": {
+                        "applyToRow": false
+                      },
+                      "colors": {},
+                      "header": {
+                        "fontSize": "md"
+                      },
+                      "width": {
+                        "auto": true,
+                        "min": 20,
+                        "value": 100
+                      },
+                      "wrap": true
+                    },
+                    "columnTooltip": "",
+                    "edit": {
+                      "editor": {
+                        "type": "string"
+                      },
+                      "enabled": false,
+                      "permission": {
+                        "mode": "",
+                        "userRole": []
+                      }
+                    },
+                    "enabled": true,
+                    "field": {
+                      "name": "sentiment.keyword",
+                      "source": "A"
+                    },
+                    "fileCell": {
+                      "size": "md",
+                      "text": "",
+                      "variant": "primary"
+                    },
+                    "filter": {
+                      "enabled": false,
+                      "mode": "client",
+                      "variable": ""
+                    },
+                    "footer": [],
+                    "gauge": {
+                      "mode": "basic",
+                      "valueDisplayMode": "text",
+                      "valueSize": 14
+                    },
+                    "group": false,
+                    "label": "",
+                    "newRowEdit": {
+                      "editor": {
+                        "type": "string"
+                      },
+                      "enabled": false
+                    },
+                    "objectId": "",
+                    "pin": "",
+                    "preformattedStyle": false,
+                    "scale": "auto",
+                    "showingRows": 20,
+                    "sort": {
+                      "descFirst": false,
+                      "enabled": false
+                    },
+                    "type": "auto"
+                  }
+                ],
+                "name": "orang",
+                "pagination": {
+                  "defaultPageSize": 10,
+                  "enabled": true,
+                  "mode": "client"
+                },
+                "rowHighlight": {
+                  "backgroundColor": "transparent",
+                  "columnId": "",
+                  "enabled": false,
+                  "scrollTo": "",
+                  "smooth": false,
+                  "variable": ""
+                },
+                "showHeader": true,
+                "stripedRows": false,
+                "update": {
+                  "datasource": "",
+                  "payload": {}
+                }
+              }
+            ],
+            "tabsSorting": false,
+            "toolbar": {
+              "alignment": "left",
+              "export": false,
+              "exportFormats": [
+                "csv"
+              ]
+            }
+          },
+          "pluginVersion": "3.4.0",
+          "targets": [
+            {
+              "alias": "",
+              "bucketAggs": [
+                {
+                  "field": "ners.person.keyword",
+                  "id": "2",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "order": "desc",
+                    "orderBy": "_count",
+                    "size": "20"
+                  },
+                  "type": "terms"
+                },
+                {
+                  "field": "link.keyword",
+                  "id": "7",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "order": "desc",
+                    "orderBy": "1",
+                    "size": "2"
+                  },
+                  "type": "terms"
+                },
+                {
+                  "field": "title.keyword",
+                  "id": "9",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "order": "desc",
+                    "orderBy": "1",
+                    "size": "10"
+                  },
+                  "type": "terms"
+                },
+                {
+                  "field": "sentiment.keyword",
+                  "id": "10",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "order": "desc",
+                    "orderBy": "1",
+                    "size": "1"
+                  },
+                  "type": "terms"
+                },
+                {
+                  "field": "topic.keyword",
+                  "id": "11",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "order": "desc",
+                    "orderBy": "1",
+                    "size": "1"
+                  },
+                  "type": "terms"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "5S3tfPKIz"
+              },
+              "metrics": [
+                {
+                  "id": "1",
+                  "type": "count"
+                }
+              ],
+              "query": "_exists_: fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND -ners.person.keyword:anjang AND ${Lucene:raw} ",
+              "refId": "A",
+              "timeField": "created"
+            }
+          ],
+          "title": "Nama dan Berita",
+          "transformations": [
+            {
+              "id": "organize",
+              "options": {
+                "excludeByName": {
+                  "Count": true
+                },
+                "includeByName": {},
+                "indexByName": {
+                  "Count": 5,
+                  "link.keyword": 4,
+                  "ners.person.keyword": 0,
+                  "sentiment.keyword": 2,
+                  "title.keyword": 1,
+                  "topic.keyword": 3
+                },
+                "renameByName": {
+                  "Count": "jumlah",
+                  "emotion.keyword": "emotion",
+                  "link.keyword": "link",
+                  "ners.person.keyword": "nama",
+                  "sentiment.keyword": "sentiment",
+                  "site.keyword": "outlet",
+                  "summary.keyword": "ringkasan",
+                  "title.keyword": "judul",
+                  "topic.keyword": "topik"
+                }
+              }
+            }
+          ],
+          "type": "volkovlabs-table-panel"
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "description": "Pada Cari,  gunakan 'ners.organization: kata kunci' untuk search pada field/kolom ini.\n",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                }
+              },
+              "mappings": [],
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 64
+          },
+          "id": 59,
+          "options": {
+            "displayLabels": [
+              "name",
+              "percent"
+            ],
+            "legend": {
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "values": [
+                "percent",
+                "value"
+              ]
+            },
+            "pieType": "pie",
+            "reduceOptions": {
+              "calcs": [
+                "sum"
+              ],
+              "fields": "/^Count$/",
+              "values": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "single",
+              "sort": "none"
+            }
+          },
+          "pluginVersion": "12.0.0",
+          "targets": [
+            {
+              "alias": "",
+              "bucketAggs": [
+                {
+                  "field": "ners.organization.keyword",
+                  "id": "2",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "order": "desc",
+                    "orderBy": "1",
+                    "size": "5"
+                  },
+                  "type": "terms"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "5S3tfPKIz"
+              },
+              "metrics": [
+                {
+                  "id": "1",
+                  "type": "count"
+                }
+              ],
+              "query": "_exists_:fulltext AND topic.keyword:$Topik AND sentiment.keyword:$Sentimen AND desc.keyword:$SDG AND ${Lucene:raw} ",
+              "refId": "A",
+              "timeField": "published"
+            }
+          ],
+          "title": "Top 5 Organisasi Berpengaruh dalam Berita",
+          "type": "piechart"
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "description": "1. Pada Cari,  gunakan 'ners.organization: kata kunci' untuk search pada field/kolom ini.\n2. Organisasi Berpengaruh dalam Berita",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 64
+          },
+          "id": 61,
+          "options": {
+            "series_index": 0,
+            "wordCloudOptions": {
+              "deterministic": true,
+              "enableTooltip": true,
+              "fontFamily": "arial",
+              "fontSizes": [
+                15,
+                80
+              ],
+              "padding": 1,
+              "rotationAngles": [
+                0,
+                0
+              ],
+              "rotations": 2,
+              "scale": "sqrt",
+              "spiral": "archimedean",
+              "transitionDuration": 800
+            }
+          },
+          "pluginVersion": "1.2.11",
+          "targets": [
+            {
+              "alias": "",
+              "bucketAggs": [
+                {
+                  "field": "ners.organization.keyword",
+                  "id": "2",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "order": "desc",
+                    "orderBy": "_count",
+                    "size": "30"
+                  },
+                  "type": "terms"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "5S3tfPKIz"
+              },
+              "metrics": [
+                {
+                  "id": "1",
+                  "type": "count"
+                }
+              ],
+              "query": "_exists_:fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND ${Lucene:raw} ",
+              "refId": "A",
+              "timeField": "created"
+            }
+          ],
+          "title": "Organisasi Berpengaruh dalam Berita",
+          "type": "magnesium-wordcloud-panel"
+        },
+        {
+          "gridPos": {
+            "h": 3,
+            "w": 24,
+            "x": 0,
+            "y": 72
+          },
+          "id": 67,
+          "libraryPanel": {
+            "name": "Panel Keterangan",
+            "uid": "zFBxaOq4z"
+          },
+          "title": "",
+          "type": "library-panel-ref"
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "description": "1. Gunakan Filter (menu disamping Cari) untuk menyaring berdasar dampak atau\n2. Pada Cari,  gunakan 'topic: kata kunci' untuk search pada field/kolom ini.\n3. Dampak dari artikel dalam bidang/topik tertentu. Setiap teks berita akan diklasifikasikan dalam topik/dampak. \nSumbu y melambangkan dampak/topik, sumbu x melambangkan jumlah kemunculan.\nData merupakan agregat dalam waktu yang ditentukan dalam dashboard",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "fillOpacity": 69,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "lineWidth": 1,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 75
+          },
+          "id": 51,
+          "options": {
+            "barRadius": 0.1,
+            "barWidth": 0.71,
+            "fullHighlight": false,
+            "groupWidth": 0.7,
+            "legend": {
+              "calcs": [],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": false
+            },
+            "orientation": "horizontal",
+            "showValue": "auto",
+            "stacking": "none",
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "single",
+              "sort": "none"
+            },
+            "xField": "topic.keyword",
+            "xTickLabelRotation": 0,
+            "xTickLabelSpacing": 0
+          },
+          "pluginVersion": "12.0.0",
+          "targets": [
+            {
+              "alias": "",
+              "bucketAggs": [
+                {
+                  "field": "topic.keyword",
+                  "id": "2",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "order": "desc",
+                    "orderBy": "1",
+                    "size": "30"
+                  },
+                  "type": "terms"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "5S3tfPKIz"
+              },
+              "metrics": [
+                {
+                  "id": "1",
+                  "type": "count"
+                }
+              ],
+              "query": "_exists_:fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND ${Lucene:raw}",
+              "refId": "A",
+              "timeField": "created"
+            }
+          ],
+          "title": "Topik",
+          "type": "barchart"
+        },
+        {
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 75
+          },
+          "id": 53,
+          "libraryPanel": {
+            "name": "Dampak Pie",
+            "uid": "gOt5kNq4k"
+          },
+          "title": "",
+          "type": "library-panel-ref"
+        },
+        {
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 83
+          },
+          "id": 55,
+          "libraryPanel": {
+            "name": "Nama Berpengaruh dalam Berita",
+            "uid": "PcL5zHqVk"
+          },
+          "title": "",
+          "type": "library-panel-ref"
+        },
+        {
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 83
+          },
+          "id": 57,
+          "libraryPanel": {
+            "name": "Nama Berpengaruh dalam Berita Word",
+            "uid": "nT3ckNqVz"
+          },
+          "title": "",
+          "type": "library-panel-ref"
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "description": "1. Pada Cari,  gunakan 'ners.person: kata kunci' untuk search pada field/kolom ini.\n2. Influencer, disarikan dari teks berita berdasarkan entitas nama orang/jabatan. Menggunakan BERT dan CNN. \nSumbu sumbu y merupakan entitas nama, x melambangkan jumlah kemunculan dari entitas. Sebagai referensi lihat https://ieeexplore.ieee.org/document/10057871/ ",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "fillOpacity": 69,
+                "gradientMode": "opacity",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "lineWidth": 1,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 91
+          },
+          "id": 119,
+          "options": {
+            "barRadius": 0.1,
+            "barWidth": 0.78,
+            "fullHighlight": false,
+            "groupWidth": 0.7,
+            "legend": {
+              "calcs": [],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": false
+            },
+            "orientation": "horizontal",
+            "showValue": "auto",
+            "stacking": "none",
+            "tooltip": {
+              "hideZeros": false,
+              "mode": "single",
+              "sort": "none"
+            },
+            "xTickLabelRotation": 0,
+            "xTickLabelSpacing": 0
+          },
+          "pluginVersion": "12.0.0",
+          "targets": [
+            {
+              "alias": "",
+              "bucketAggs": [
+                {
+                  "field": "ners.organization.keyword",
+                  "id": "2",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "order": "desc",
+                    "orderBy": "1",
+                    "size": "10"
+                  },
+                  "type": "terms"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "5S3tfPKIz"
+              },
+              "metrics": [
+                {
+                  "id": "1",
+                  "type": "count"
+                }
+              ],
+              "query": "_exists_:fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND ${Lucene:raw} ",
+              "refId": "A",
+              "timeField": "published"
+            }
+          ],
+          "title": "Top 10 Lokasi Berpengaruh dalam Berita",
+          "type": "barchart"
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "description": "1. Pada Cari,  gunakan 'ners.person: kata kunci' untuk search pada field/kolom ini.\n2. Nama Berpengaruh dalam Berita dalam bentuk word cloud. Ukuran font yg besar menunjukkan frekuensi kemunculan yg tinggi",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 91
+          },
+          "id": 118,
+          "options": {
+            "series_index": 0,
+            "wordCloudOptions": {
+              "deterministic": true,
+              "enableTooltip": true,
+              "fontFamily": "arial",
+              "fontSizes": [
+                15,
+                80
+              ],
+              "padding": 1,
+              "rotationAngles": [
+                0,
+                0
+              ],
+              "rotations": 2,
+              "scale": "sqrt",
+              "spiral": "archimedean",
+              "transitionDuration": 800
+            }
+          },
+          "pluginVersion": "1.2.11",
+          "targets": [
+            {
+              "alias": "",
+              "bucketAggs": [
+                {
+                  "field": "ners.location.keyword",
+                  "id": "2",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "order": "desc",
+                    "orderBy": "1",
+                    "size": "0"
+                  },
+                  "type": "terms"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "5S3tfPKIz"
+              },
+              "metrics": [
+                {
+                  "id": "1",
+                  "type": "count"
+                }
+              ],
+              "query": "_exists_:fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND ${Lucene:raw} ",
+              "refId": "A",
+              "timeField": "created"
+            }
+          ],
+          "title": "Lokasi Berpengaruh dalam Berita",
+          "type": "magnesium-wordcloud-panel"
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "description": "Memvisualisasikan flow berita, ketiga entitas (nama, organisasi dan lokasi) dinarasikan dalam text berita.\nKlik pada entitas akan berpengaruh terhadap global filter",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 11,
+            "w": 17,
+            "x": 0,
+            "y": 99
+          },
+          "id": 113,
+          "options": {
+            "color": "blue",
+            "iteration": 3,
+            "labelSize": 14,
+            "monochrome": false,
+            "nodeColor": "grey",
+            "nodePadding": 5,
+            "nodeWidth": 39,
+            "valueField": "Count"
+          },
+          "pluginVersion": "1.1.4",
+          "targets": [
+            {
+              "alias": "",
+              "bucketAggs": [
+                {
+                  "field": "ners.person.keyword",
+                  "id": "2",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "order": "desc",
+                    "orderBy": "_count",
+                    "size": "5"
+                  },
+                  "type": "terms"
+                },
+                {
+                  "field": "ners.organization.keyword",
+                  "id": "3",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "order": "desc",
+                    "orderBy": "_count",
+                    "size": "2"
+                  },
+                  "type": "terms"
+                },
+                {
+                  "field": "ners.location.keyword",
+                  "id": "4",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "missing": " ",
+                    "order": "desc",
+                    "orderBy": "_count",
+                    "size": "2"
+                  },
+                  "type": "terms"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "5S3tfPKIz"
+              },
+              "metrics": [
+                {
+                  "id": "1",
+                  "type": "count"
+                }
+              ],
+              "query": "_exists_: fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND -ners.person.keyword:anjang AND ${Lucene:raw} ",
+              "refId": "A",
+              "timeField": "created"
+            }
+          ],
+          "title": "Flow Nama, Organisasi dan Lokasi",
+          "type": "netsage-sankey-panel"
+        },
+        {
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 110
+          },
+          "id": 102,
+          "libraryPanel": {
+            "name": "Top 40 Kegiatan atau Event dalam Berita",
+            "uid": "ajOQNjzSk"
+          },
+          "title": "",
+          "type": "library-panel-ref"
+        },
+        {
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 110
+          },
+          "id": 103,
+          "libraryPanel": {
+            "name": "Top 40 Entitas Hukum dalam Berita",
+            "uid": "1jW7vjzSz"
+          },
+          "title": "",
+          "type": "library-panel-ref"
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "description": "Indikator SDG dari artikel berita. Diklasifikasikan menggunakan algoritma SVM.  Lihat https://www.sdg2030indonesia.org/ untuk penjelasan ttg SDG",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisGridShow": true,
+                "axisLabel": "",
+                "axisPlacement": "left",
+                "axisSoftMin": 0,
+                "fillOpacity": 34,
+                "gradientMode": "hue",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "lineWidth": 1,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 13,
+            "w": 24,
+            "x": 0,
+            "y": 118
+          },
+          "id": 45,
+          "options": {
+            "barRadius": 0.2,
+            "barWidth": 0.75,
+            "fullHighlight": false,
+            "groupWidth": 0.7,
+            "legend": {
+              "calcs": [],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": false
+            },
+            "orientation": "horizontal",
+            "showValue": "auto",
+            "stacking": "none",
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "multi",
+              "sort": "none"
+            },
+            "xField": "desc.keyword",
+            "xTickLabelMaxLength": 50,
+            "xTickLabelRotation": 0,
+            "xTickLabelSpacing": 0
+          },
+          "pluginVersion": "12.0.0",
+          "targets": [
+            {
+              "alias": "",
+              "bucketAggs": [
+                {
+                  "field": "desc.keyword",
+                  "id": "2",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "order": "desc",
+                    "orderBy": "1",
+                    "size": "0"
+                  },
+                  "type": "terms"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "5S3tfPKIz"
+              },
+              "metrics": [
+                {
+                  "id": "1",
+                  "type": "count"
+                }
+              ],
+              "query": "_exists_:fulltext AND sentiment:$Sentimen AND topic.keyword:$Topik AND ${Lucene:raw} ",
+              "refId": "A",
+              "timeField": "created"
+            }
+          ],
+          "title": "Pengaruh dalam SDG (Sustainable Development Goals)",
+          "type": "barchart"
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "description": "Media mainstream didefinisikan sbg media yg berskala, jumlah pembaca dan jangkauan nasional. Contoh: detik.com, kompas.com dll.\nAda 30 media yang dikatakan nasional.\n\nMedia lokal, berbasis lokal atau daya jangkau lebih terbatas. Ada 300 media lokal di crawl dan disimpan",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "continuous-RdYlGr"
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              },
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 10,
+            "w": 24,
+            "x": 0,
+            "y": 131
+          },
+          "id": 100,
+          "options": {
+            "colorByField": "Count",
+            "groupByField": "ners.person.keyword",
+            "sizeField": "Count",
+            "textField": "jenis.keyword",
+            "tiling": "treemapSquarify"
+          },
+          "pluginVersion": "2.1.1",
+          "targets": [
+            {
+              "alias": "",
+              "bucketAggs": [
+                {
+                  "field": "jenis.keyword",
+                  "id": "2",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "order": "desc",
+                    "orderBy": "1",
+                    "size": "2"
+                  },
+                  "type": "terms"
+                },
+                {
+                  "field": "ners.person.keyword",
+                  "id": "3",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "order": "desc",
+                    "orderBy": "1",
+                    "size": "6"
+                  },
+                  "type": "terms"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "5S3tfPKIz"
+              },
+              "metrics": [
+                {
+                  "id": "1",
+                  "type": "count"
+                }
+              ],
+              "query": "_exists_: fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND -ners.person.keyword:anjang AND ${Lucene:raw} ",
+              "refId": "A",
+              "timeField": "created"
+            }
+          ],
+          "title": "Perbedaan Media Lokal dan Mainstream",
+          "type": "marcusolsson-treemap-panel"
+        }
+      ],
+      "title": "Analisis Topik dan Pengaruh dalam Berita",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 52
+      },
+      "id": 28,
+      "panels": [
+        {
+          "gridPos": {
+            "h": 9,
+            "w": 24,
+            "x": 0,
+            "y": 142
+          },
+          "id": 35,
+          "libraryPanel": {
+            "name": "Latest News",
+            "uid": "QqZWWbkIk"
+          },
+          "title": "",
+          "type": "library-panel-ref"
+        },
+        {
+          "gridPos": {
+            "h": 9,
+            "w": 24,
+            "x": 0,
+            "y": 151
+          },
+          "id": 26,
+          "libraryPanel": {
+            "name": "News Series",
+            "uid": "FWJuixzIk"
+          },
+          "title": "",
+          "type": "library-panel-ref"
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "description": "Keyword dari suatu berita. Ukuran font menunjukkan frekuensi kemunculan keyword tersebut",
+          "fieldConfig": {
+            "defaults": {},
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 13,
+            "w": 13,
+            "x": 0,
+            "y": 160
+          },
+          "id": 41,
+          "options": {
+            "series_index": 0,
+            "wordCloudOptions": {
+              "deterministic": true,
+              "enableTooltip": true,
+              "fontFamily": "arial",
+              "fontSizes": [
+                15,
+                80
+              ],
+              "padding": 1,
+              "rotationAngles": [
+                0,
+                0
+              ],
+              "rotations": 4,
+              "scale": "log",
+              "spiral": "rectangular",
+              "transitionDuration": 800
+            }
+          },
+          "pluginVersion": "1.2.11",
+          "targets": [
+            {
+              "alias": "",
+              "bucketAggs": [
+                {
+                  "field": "keywords.keyword",
+                  "id": "2",
+                  "settings": {
+                    "min_doc_count": "4",
+                    "order": "desc",
+                    "orderBy": "1",
+                    "size": "50"
+                  },
+                  "type": "terms"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "5S3tfPKIz"
+              },
+              "metrics": [
+                {
+                  "id": "1",
+                  "type": "count"
+                }
+              ],
+              "query": "_exists_:fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND ${Lucene:raw} ",
+              "refId": "A",
+              "timeField": "published"
+            }
+          ],
+          "title": "Keyword",
+          "transformations": [
+            {
+              "id": "convertFieldType",
+              "options": {
+                "conversions": [
+                  {
+                    "destinationType": "string",
+                    "targetField": "keywords.keyword"
+                  }
+                ],
+                "fields": {}
+              }
+            }
+          ],
+          "type": "magnesium-wordcloud-panel"
+        },
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "description": "Banyaknya artikel dari berbagai news outlet",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                }
+              },
+              "mappings": [],
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 13,
+            "w": 11,
+            "x": 13,
+            "y": 160
+          },
+          "id": 33,
+          "options": {
+            "displayLabels": [
+              "percent",
+              "name"
+            ],
+            "legend": {
+              "displayMode": "list",
+              "placement": "right",
+              "showLegend": true,
+              "values": [
+                "value"
+              ]
+            },
+            "pieType": "donut",
+            "reduceOptions": {
+              "calcs": [
+                "sum"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "maxHeight": 600,
+              "mode": "single",
+              "sort": "none"
+            }
+          },
+          "pluginVersion": "12.0.0",
+          "targets": [
+            {
+              "alias": "",
+              "bucketAggs": [
+                {
+                  "field": "site.keyword",
+                  "id": "3",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "order": "desc",
+                    "orderBy": "_count",
+                    "size": "20"
+                  },
+                  "type": "terms"
+                },
+                {
+                  "field": "created",
+                  "id": "2",
+                  "settings": {
+                    "interval": "auto"
+                  },
+                  "type": "date_histogram"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "5S3tfPKIz"
+              },
+              "metrics": [
+                {
+                  "id": "1",
+                  "type": "count"
+                }
+              ],
+              "query": "_exists_:fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND ${Lucene:raw} ",
+              "refId": "A",
+              "timeField": "created"
+            }
+          ],
+          "title": "Pie News",
+          "type": "piechart"
+        }
+      ],
+      "title": "Berita Terkini",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 53
+      },
+      "id": 80,
+      "panels": [
+        {
+          "datasource": {
+            "type": "elasticsearch",
+            "uid": "5S3tfPKIz"
+          },
+          "description": "Memetakan lokasi yang diperoleh dari berita. Menggunakan NER dan Openstreet Map. Hover dan klik pada marker untuk mendapatkan koordinat. lokasi, summary dan url\n\nUntuk mendapatkan lat lon menggunakan API nominatim dari OSM. Perhatikan bahwa masih ada error dalam lat lon nya. Terutama bila ada nama lokasi yang ambigu dengan luar Indonesia (contoh: Zaytun, Madura dll)",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "fixedColor": "blue",
+                "mode": "palette-classic-by-name"
+              },
+              "custom": {
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                }
+              },
+              "mappings": [],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green"
+                  },
+                  {
+                    "color": "red",
+                    "value": 80
+                  }
+                ]
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "link.keyword"
+                },
+                "properties": [
+                  {
+                    "id": "links",
+                    "value": [
+                      {
+                        "targetBlank": true,
+                        "title": "tautan berita",
+                        "url": "${__value.raw}"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "gridPos": {
+            "h": 12,
+            "w": 24,
+            "x": 0,
+            "y": 174
+          },
+          "id": 125,
+          "options": {
+            "basemap": {
+              "config": {
+                "server": "streets"
+              },
+              "name": "Layer 0",
+              "opacity": 1,
+              "tooltip": true,
+              "type": "osm-standard"
+            },
+            "controls": {
+              "mouseWheelZoom": true,
+              "showAttribution": true,
+              "showDebug": false,
+              "showMeasure": false,
+              "showScale": false,
+              "showZoom": true
+            },
+            "layers": [
+              {
+                "config": {
+                  "blur": 1,
+                  "radius": 3,
+                  "weight": {
+                    "fixed": 0.5,
+                    "max": 1,
+                    "min": 0
+                  }
+                },
+                "location": {
+                  "geohash": "geo",
+                  "mode": "geohash"
+                },
+                "name": "Heatmap",
+                "opacity": 0.9,
+                "tooltip": true,
+                "type": "heatmap"
+              }
+            ],
+            "tooltip": {
+              "mode": "details"
+            },
+            "view": {
+              "allLayers": true,
+              "id": "coords",
+              "lat": -2.501795,
+              "lon": 120.239494,
+              "shared": false,
+              "zoom": 3.62
+            }
+          },
+          "pluginVersion": "12.0.0",
+          "targets": [
+            {
+              "alias": "",
+              "bucketAggs": [
+                {
+                  "field": "geo",
+                  "id": "2",
+                  "settings": {
+                    "precision": "4"
+                  },
+                  "type": "geohash_grid"
+                },
+                {
+                  "field": "title.keyword",
+                  "id": "3",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "order": "desc",
+                    "orderBy": "_count",
+                    "size": "1"
+                  },
+                  "type": "terms"
+                },
+                {
+                  "field": "link.keyword",
+                  "id": "4",
+                  "settings": {
+                    "min_doc_count": "1",
+                    "order": "desc",
+                    "orderBy": "_count",
+                    "size": "1"
+                  },
+                  "type": "terms"
+                }
+              ],
+              "datasource": {
+                "type": "elasticsearch",
+                "uid": "5S3tfPKIz"
+              },
+              "metrics": [
+                {
+                  "id": "1",
+                  "type": "count"
+                }
+              ],
+              "query": "_exists_:fulltext AND topic.keyword:$Topik AND desc.keyword:$SDG AND sentiment.keyword:$Sentimen AND ${Lucene:raw}",
+              "refId": "A",
+              "timeField": "created"
+            }
+          ],
+          "title": "Berita dalam Peta",
+          "transparent": true,
+          "type": "geomap"
+        }
+      ],
+      "title": "Berita dalam Peta",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 54
+      },
+      "id": 75,
+      "panels": [
+        {
+          "gridPos": {
+            "h": 2,
+            "w": 24,
+            "x": 0,
+            "y": 187
+          },
+          "id": 76,
+          "libraryPanel": {
+            "name": "Keterangan emoasi dan sentimen",
+            "uid": "z5YlpY3Vk"
+          },
+          "title": "",
+          "type": "library-panel-ref"
+        },
+        {
+          "gridPos": {
+            "h": 9,
+            "w": 15,
+            "x": 0,
+            "y": 189
+          },
+          "id": 69,
+          "libraryPanel": {
+            "name": "Sentimen Berita",
+            "uid": "-VeltYqVz"
+          },
+          "title": "",
+          "type": "library-panel-ref"
+        },
+        {
+          "gridPos": {
+            "h": 9,
+            "w": 9,
+            "x": 15,
+            "y": 189
+          },
+          "id": 71,
+          "libraryPanel": {
+            "name": "Sentiment Berita Pie",
+            "uid": "1Nk-cLq4k"
+          },
+          "title": "",
+          "type": "library-panel-ref"
+        },
+        {
+          "gridPos": {
+            "h": 9,
+            "w": 15,
+            "x": 0,
+            "y": 198
+          },
+          "id": 72,
+          "libraryPanel": {
+            "name": "Emosi Berita",
+            "uid": "j0DktY34k"
+          },
+          "title": "",
+          "type": "library-panel-ref"
+        },
+        {
+          "gridPos": {
+            "h": 9,
+            "w": 9,
+            "x": 15,
+            "y": 198
+          },
+          "id": 73,
+          "libraryPanel": {
+            "name": "Emosi Berita Pie",
+            "uid": "QkfupY3Vz"
+          },
+          "title": "",
+          "type": "library-panel-ref"
+        }
+      ],
+      "title": "Sentimen dan Emosi Berita",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 55
+      },
+      "id": 92,
+      "panels": [
+        {
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 208
+          },
+          "id": 90,
+          "libraryPanel": {
+            "name": "Top News Antara",
+            "uid": "KOhLsRgSz"
+          },
+          "title": "",
+          "type": "library-panel-ref"
+        },
+        {
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 208
+          },
+          "id": 93,
+          "libraryPanel": {
+            "name": "Berita Terkini Antara",
+            "uid": "UqfYsRgSk"
+          },
+          "title": "",
+          "type": "library-panel-ref"
+        }
+      ],
+      "title": "Update Berita Terkini Antara",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 56
+      },
+      "id": 88,
+      "panels": [
+        {
+          "gridPos": {
+            "h": 6,
+            "w": 24,
+            "x": 0,
+            "y": 6337
+          },
+          "id": 47,
+          "libraryPanel": {
+            "name": "Baca Dahulu dan Kontak",
+            "uid": "x_3F5LqVk"
+          },
+          "title": "",
+          "type": "library-panel-ref"
+        }
+      ],
+      "title": "ReadMe  dan Kontak",
+      "type": "row"
+    }
+  ],
+  "preload": false,
+  "refresh": "30m",
+  "schemaVersion": 41,
+  "tags": [
+    "Light",
+    "media",
+    "news",
+    "twitter"
+  ],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "text": "*",
+          "value": "*"
+        },
+        "description": "Gunakan tanda * untuk menampilkan semua berita atau ketikkan kata tertentu untuk pencariannya dalam berita. Hasil pencarian akan mempengaruhi semua grafik. \nBisa menggunakan operator boolean, contoh: gempa OR bencana, pajak AND gaji",
+        "label": "Cari",
+        "name": "Lucene",
+        "options": [
+          {
+            "selected": true,
+            "text": "*",
+            "value": "*"
+          }
+        ],
+        "query": "*",
+        "type": "textbox"
+      },
+      {
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "elasticsearch",
+          "uid": "5S3tfPKIz"
+        },
+        "definition": "{\"find\": \"terms\", \"field\": \"topic.keyword\"}",
+        "includeAll": true,
+        "label": "Filter Berdasar Topik Berita",
+        "multi": true,
+        "name": "Topik",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"topic.keyword\"}",
+        "refresh": 2,
+        "regex": "",
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "text": "All",
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "elasticsearch",
+          "uid": "5S3tfPKIz"
+        },
+        "definition": "{\"find\": \"terms\", \"field\": \"desc.keyword\"}",
+        "description": "Filter berdasarkan indikator SDG (Sustainable Development Goals)",
+        "includeAll": true,
+        "label": "Filter Berdasar SDG",
+        "multi": true,
+        "name": "SDG",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"desc.keyword\"}",
+        "refresh": 2,
+        "regex": "",
+        "type": "query"
+      },
+      {
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "datasource": {
+          "type": "elasticsearch",
+          "uid": "5S3tfPKIz"
+        },
+        "definition": "{\"find\": \"terms\", \"field\": \"sentiment.keyword\"}",
+        "includeAll": true,
+        "multi": true,
+        "name": "Sentimen",
+        "options": [],
+        "query": "{\"find\": \"terms\", \"field\": \"sentiment.keyword\"}",
+        "refresh": 1,
+        "regex": "",
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-1y",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Berita Indonesia",
+  "uid": "oWJw2pPnz",
+  "version": 523
+}

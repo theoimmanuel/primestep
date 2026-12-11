@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aksara Pulse — Retail Media & Trend Intelligence Engine</title>
+  
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            pulse: {
+              bg: '#0B0F19',
+              card: '#111827',
+              cardHover: '#161F33',
+              border: '#1F2937',
+              cyan: '#06B6D4',
+              emerald: '#10B981',
+              amber: '#F59E0B',
+              rose: '#F43F5E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0B0F19;
+      color: #F3F4F6;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0F19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1F2937;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
+
+    /* Subtle Glow Effects */
+    .glow-cyan {
+      box-shadow: 0 0 24px -6px rgba(6, 182, 212, 0.25);
+    }
+    .glow-emerald {
+      box-shadow: 0 0 24px -6px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      background: #1F2937;
+      height: 0.5rem;
+      border-radius: 9999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -6px;
+      background-color: #06B6D4;
+      height: 1.25rem;
+      width: 1.25rem;
+      border-radius: 9999px;
+      border: 2px solid #0B0F19;
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-[#0B0F19]/90 backdrop-blur-md border-b border-gray-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        
+        <!-- Brand Identity -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+              <svg class="w-6 h-6 text-gray-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-lg font-bold tracking-tight text-white">AKSARA <span class="text-cyan-400">PULSE</span></h1>
+                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  xplore ES + AINO POS
+                </span>
+              </div>
+              <p class="text-xs text-gray-400">Commercial Trend Intelligence &amp; Retail Media Engine</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls: View Switcher & Global Filters -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          
+          <!-- View Mode Switcher -->
+          <div class="inline-flex p-1 rounded-xl bg-gray-900 border border-gray-800 w-full sm:w-auto">
+            <button id="btn-view-b2b" onclick="switchView('b2b')" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shadow-sm cursor-pointer">
+              B2B / Brand Partner View
+            </button>
+            <button id="btn-view-merchant" onclick="switchView('merchant')" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-medium text-gray-400 hover:text-gray-200 transition-all border border-transparent cursor-pointer">
+              Merchant POS Self-Serve
+            </button>
+          </div>
+
+          <!-- Region Filter -->
+          <div class="relative flex-1 sm:flex-initial min-w-[165px]">
+            <select id="filter-region" onchange="updateDashboardData()" class="w-full appearance-none bg-gray-900 border border-gray-800 hover:border-gray-700 text-gray-200 text-xs font-medium rounded-xl pl-3.5 pr-9 py-2.5 focus:outline-none focus:border-cyan-500 transition-colors cursor-pointer">
+              <option value="sleman">📍 Yogyakarta - Sleman</option>
+              <option value="jaksel">📍 Jakarta Selatan</option>
+              <option value="malang">📍 Malang - Lowokwaru</option>
+              <option value="surakarta">📍 Surakarta (Solo)</option>
+            </select>
+            <svg class="w-4 h-4 text-gray-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+
+          <!-- Timeframe Filter -->
+          <div class="relative flex-1 sm:flex-initial min-w-[145px]">
+            <select id="filter-timeframe" onchange="updateDashboardData()" class="w-full appearance-none bg-gray-900 border border-gray-800 hover:border-gray-700 text-gray-200 text-xs font-medium rounded-xl pl-3.5 pr-9 py-2.5 focus:outline-none focus:border-cyan-500 transition-colors cursor-pointer">
+              <option value="7d">🗓️ 7 Hari (now-7d)</option>
+              <option value="30d">🗓️ 30 Hari Terakhir</option>
+            </select>
+            <svg class="w-4 h-4 text-gray-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: B2B / BRAND PARTNER VIEW                                      -->
+    <!-- ===================================================================== -->
+    <section id="view-b2b" class="space-y-6">
+      
+      <!-- Commercial Filtering Pipeline Control Bar -->
+      <div class="bg-[#111827] border border-cyan-500/25 rounded-2xl p-4 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="p-2 rounded-xl bg-cyan-500/15 text-cyan-400 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-xs sm:text-sm font-semibold text-white">Commercial Filtering Layer (Elasticsearch xplore)</h2>
+              <span id="filter-status-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                Strict Brand-Safe Active
+              </span>
+            </div>
+            <p class="text-[11px] text-gray-400 mt-0.5">Menyaring <code class="text-cyan-300">phrases.keyword</code> &amp; sinyal sosial media untuk niat beli komersial dan bobot organik.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Toggle 1: Brand Safety -->
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0B0F19] border border-gray-800 hover:border-gray-700 cursor-pointer select-none">
+            <input id="chk-brand-safe" type="checkbox" checked onchange="toggleCommercialFilter()" class="rounded text-cyan-500 focus:ring-0 bg-gray-900 border-gray-700" />
+            <span class="text-xs text-gray-200">Brand Safety (-Negatif &amp; Politik)</span>
+          </label>
+
+          <!-- Toggle 2: Organic / Anti-Buzzer -->
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0B0F19] border border-gray-800 hover:border-gray-700 cursor-pointer select-none">
+            <input id="chk-organic-only" type="checkbox" checked onchange="toggleCommercialFilter()" class="rounded text-cyan-500 focus:ring-0 bg-gray-900 border-gray-700" />
+            <span class="text-xs text-gray-200">Anti-Buzzer Weight (Louvain)</span>
+          </label>
+
+          <!-- Domain Whitelist Selector -->
+          <select id="filter-domain" onchange="updateDashboardData()" class="bg-[#0B0F19] border border-gray-800 hover:border-gray-700 text-cyan-300 text-xs font-medium rounded-xl px-3 py-1.5 focus:outline-none focus:border-cyan-500 cursor-pointer">
+            <option value="all">Domain: Semua Komersial (F&amp;B, FMCG, Lifestyle)</option>
+            <option value="fnb">Domain: Kuliner &amp; Minuman (F&amp;B)</option>
+            <option value="health">Domain: Kesehatan &amp; Cuaca</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 4 Dynamic KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <!-- KPI 1: Commercial Trend Velocity -->
+        <div class="bg-[#111827] border border-gray-800/90 rounded-2xl p-5 hover:border-cyan-500/40 transition-all glow-cyan">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">Commercial Trend Velocity</span>
+            <span class="p-2 rounded-xl bg-cyan-500/10 text-cyan-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            </span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <h2 id="kpi-velocity" class="text-2xl sm:text-3xl font-bold text-white">+184%</h2>
+            <span class="text-xs font-semibold text-cyan-400">Filtered</span>
+          </div>
+          <p id="kpi-velocity-sub" class="text-xs text-gray-400 mt-1.5 truncate">LazarusNLP Phrases: Matcha / Isotonik</p>
+        </div>
+
+        <!-- KPI 2: POS Sales Lift -->
+        <div class="bg-[#111827] border border-gray-800/90 rounded-2xl p-5 hover:border-emerald-500/40 transition-all glow-emerald">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">POS Sales Lift (QRIS &amp; VA)</span>
+            <span class="p-2 rounded-xl bg-emerald-500/10 text-emerald-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <h2 id="kpi-pos-lift" class="text-2xl sm:text-3xl font-bold text-white">+32.4%</h2>
+            <span class="text-xs font-semibold text-emerald-400">vs periode lalu</span>
+          </div>
+          <p id="kpi-pos-sub" class="text-xs text-gray-400 mt-1.5 truncate">441 Merchant MPOS &amp; Commerce Aktif</p>
+        </div>
+
+        <!-- KPI 3: Organic Credibility & Intent -->
+        <div class="bg-[#111827] border border-gray-800/90 rounded-2xl p-5 hover:border-amber-500/40 transition-all">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">Organic Credibility Score</span>
+            <span class="p-2 rounded-xl bg-amber-500/10 text-amber-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <h2 id="kpi-organic" class="text-2xl sm:text-3xl font-bold text-white">92.4%</h2>
+            <span class="text-xs font-semibold text-amber-400">Non-Buzzer</span>
+          </div>
+          <p id="kpi-impressions-sub" class="text-xs text-gray-400 mt-1.5 truncate">48.250 Tayangan Struk Post-QRIS</p>
+        </div>
+
+        <!-- KPI 4: Closed-Loop Ad ROAS -->
+        <div class="bg-[#111827] border border-gray-800/90 rounded-2xl p-5 hover:border-purple-500/40 transition-all">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-medium text-gray-400 uppercase tracking-wider">Closed-Loop Ad ROAS</span>
+            <span class="p-2 rounded-xl bg-purple-500/10 text-purple-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <h2 id="kpi-roas" class="text-2xl sm:text-3xl font-bold text-white">4.8x</h2>
+            <span class="text-xs font-semibold text-emerald-400">Verified POS</span>
+          </div>
+          <p id="kpi-roas-sub" class="text-xs text-gray-400 mt-1.5 truncate">Atribusi Kupon Redeem di Kasir</p>
+        </div>
+
+      </div>
+
+      <!-- Main Grid: Correlation Chart + Early Demand Radar -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left 7 Cols: Dual-Line Correlation Chart -->
+        <div class="lg:col-span-7 bg-[#111827] border border-gray-800/90 rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-base font-semibold text-white">Korelasi: Commercial Media Buzz vs. Transaksi Riil POS</h3>
+                <p class="text-xs text-gray-400">Perbandingan indeks tren komersial tersaring dengan pertumbuhan transaksi QRIS/VA</p>
+              </div>
+              <div class="flex items-center gap-4 text-xs">
+                <span class="flex items-center gap-1.5 text-cyan-400 font-medium">
+                  <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span> Commercial Buzz
+                </span>
+                <span class="flex items-center gap-1.5 text-emerald-400 font-medium">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> POS Sales Growth
+                </span>
+              </div>
+            </div>
+
+            <!-- Responsive Chart Container -->
+            <div class="relative w-full h-64 sm:h-72">
+              <canvas id="correlationChart"></canvas>
+            </div>
+          </div>
+
+          <!-- AI Insight Banner -->
+          <div class="mt-5 p-3.5 rounded-xl bg-gradient-to-r from-cyan-950/60 via-gray-900 to-emerald-950/50 border border-cyan-500/25 flex items-start gap-3">
+            <div class="p-2 rounded-lg bg-cyan-500/15 text-cyan-400 shrink-0 mt-0.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-cyan-300">Semantic SKU Mapping &amp; Lag Insight</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 font-medium">Confidence 94%</span>
+              </div>
+              <p id="ai-insight-text" class="text-xs text-gray-300 mt-1 leading-relaxed">
+                Frasa tersaring <span class="text-cyan-300 font-medium">#MatchaOatMilk</span> (IG &amp; Berita Lokal Sleman) memicu kenaikan transaksi QRIS kategori <em>Beverage &gt; Non-Coffee</em> sebesar <span class="text-emerald-400 font-semibold">+28.4% pada H+2</span>. Waktu optimal penayangan kupon: 13.00–17.00 WIB.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Early Demand Radar (Top Triggers) -->
+        <div class="lg:col-span-5 bg-[#111827] border border-gray-800/90 rounded-2xl p-5 sm:p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-semibold text-white">Early Demand Radar</h3>
+              <p class="text-xs text-gray-400">Sinyal pemicu kampanye otomatis lolos Commercial Filter</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span> 3 Active Triggers
+            </span>
+          </div>
+
+          <div id="radar-triggers-list" class="space-y-3.5 flex-1">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Grid: Hyper-Local Geofencing Clusters + Live Attribution Table -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left 5 Cols: Hyper-Local Geofencing Clusters -->
+        <div class="lg:col-span-5 bg-[#111827] border border-gray-800/90 rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-semibold text-white">Hyper-Local Geofencing Clusters</h3>
+              <p class="text-xs text-gray-400">Kantong kepadatan merchant MPOS &amp; jam puncak</p>
+            </div>
+            <span class="text-xs text-cyan-400 font-medium">Radius 2–3 km</span>
+          </div>
+
+          <!-- Stylized Interactive Radar Map Representation -->
+          <div class="relative rounded-xl bg-[#0B0F19] border border-gray-800 p-4 mb-4 overflow-hidden">
+            <div class="grid grid-cols-3 gap-2 text-center relative z-10">
+              <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30">
+                <div class="w-3 h-3 rounded-full bg-cyan-400 mx-auto mb-1.5 animate-pulse"></div>
+                <p id="cluster-1-name" class="text-xs font-semibold text-white">Klaster Kampus</p>
+                <p id="cluster-1-meta" class="text-[11px] text-cyan-300 mt-0.5">142 Merchant</p>
+                <span class="inline-block mt-1 text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200">High Density</span>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+                <div class="w-3 h-3 rounded-full bg-emerald-400 mx-auto mb-1.5"></div>
+                <p id="cluster-2-name" class="text-xs font-semibold text-white">Pusat Kuliner</p>
+                <p id="cluster-2-meta" class="text-[11px] text-emerald-300 mt-0.5">210 Merchant</p>
+                <span class="inline-block mt-1 text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200">Peak 18-21</span>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30">
+                <div class="w-3 h-3 rounded-full bg-amber-400 mx-auto mb-1.5"></div>
+                <p id="cluster-3-name" class="text-xs font-semibold text-white">Perkantoran</p>
+                <p id="cluster-3-meta" class="text-[11px] text-amber-300 mt-0.5">89 Merchant</p>
+                <span class="inline-block mt-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200">Peak 12-14</span>
+              </div>
+            </div>
+            <!-- Decorative Grid Background -->
+            <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#06B6D4 1px, transparent 1px); background-size: 14px 14px;"></div>
+          </div>
+
+          <!-- Cluster Breakdown Bars -->
+          <div class="space-y-3 text-xs">
+            <div>
+              <div class="flex justify-between text-gray-300 mb-1">
+                <span>Dominasi Pembayaran QRIS (Mikro &amp; Reguler)</span>
+                <span class="font-semibold text-cyan-400">78% Transaksi</span>
+              </div>
+              <div class="w-full bg-gray-800 rounded-full h-2">
+                <div class="bg-gradient-to-r from-cyan-500 to-emerald-400 h-2 rounded-full" style="width: 78%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-gray-300 mb-1">
+                <span>Pembayaran Virtual Account (Commerce App)</span>
+                <span class="font-semibold text-amber-400">22% Transaksi</span>
+              </div>
+              <div class="w-full bg-gray-800 rounded-full h-2">
+                <div class="bg-amber-400 h-2 rounded-full" style="width: 22%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 7 Cols: Live Ad Campaign & Attribution Table -->
+        <div class="lg:col-span-7 bg-[#111827] border border-gray-800/90 rounded-2xl p-5 sm:p-6 flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-semibold text-white">Live Ad Campaign &amp; Closed-Loop Attribution</h3>
+              <p class="text-xs text-gray-400">Pelacakan konversi riil dari tayangan iklan hingga redeem kupon di kasir POS</p>
+            </div>
+            <button onclick="openCampaignModal('Custom Brand Campaign', 'Semua Kategori FMCG', 'Custom Trigger')" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-gray-950 font-semibold text-xs transition-all cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              Buat Kampanye Baru
+            </button>
+          </div>
+
+          <div class="overflow-x-auto -mx-5 sm:mx-0">
+            <div class="inline-block min-w-full align-middle px-5 sm:px-0">
+              <table class="min-w-full divide-y divide-gray-800 text-xs">
+                <thead>
+                  <tr class="text-left text-gray-400 uppercase tracking-wider text-[11px]">
+                    <th class="pb-3 font-medium">Brand / Kampanye</th>
+                    <th class="pb-3 font-medium">Ad Slot</th>
+                    <th class="pb-3 font-medium text-right">Impressions</th>
+                    <th class="pb-3 font-medium text-right">QRIS Redeem</th>
+                    <th class="pb-3 font-medium text-right">Sales Lift</th>
+                  </tr>
+                </thead>
+                <tbody id="campaigns-table-body" class="divide-y divide-gray-800/70 text-gray-200">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: MERCHANT POS SELF-SERVE VIEW                                  -->
+    <!-- ===================================================================== -->
+    <section id="view-merchant" class="hidden space-y-6">
+      
+      <!-- Top Banner: AINO-Aksara Settlement Balance Status -->
+      <div class="bg-gradient-to-r from-[#111827] via-[#131C31] to-[#111827] border border-gray-800 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 glow-emerald">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Settlement Terjadwal H+1
+            </span>
+            <span class="text-xs text-gray-400">Rekening Tujuan: <strong class="text-gray-200">Bank Mandiri (Bebas Biaya Antarbank)</strong></span>
+          </div>
+          <p class="text-xs text-gray-400 pt-1">Saldo Bersih (Net Settlement QRIS &amp; VA Hari Ini)</p>
+          <div class="flex items-baseline gap-3">
+            <h2 id="merchant-balance-display" class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Rp 1.450.000</h2>
+            <span id="merchant-deducted-badge" class="hidden text-xs font-medium text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-0.5 rounded-lg">
+              Dialokasikan Iklan: Rp 50.000
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="px-4 py-2.5 rounded-xl bg-gray-900/90 border border-gray-800 text-xs">
+            <p class="text-gray-400">Status Pelimpahan AINO–Aksara</p>
+            <p class="font-semibold text-emerald-400 mt-0.5">Siap Cair Besok Pukul 09:00 WIB</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Grid: Hyper-Local Opportunity Configurator + Live Digital QRIS Receipt Preview -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left 7 Cols: Opportunity & Budget Allocator -->
+        <div class="lg:col-span-7 bg-[#111827] border border-gray-800 rounded-2xl p-5 sm:p-6 space-y-5">
+          <div class="flex items-start gap-3.5 p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/25">
+            <div class="p-2.5 rounded-xl bg-cyan-500/20 text-cyan-300 shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+              </svg>
+            </div>
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-cyan-400">Peluang Tren di Sekitar Toko Anda (Radius 3 KM)</span>
+              <h3 id="merchant-trend-headline" class="text-base sm:text-lg font-bold text-white mt-0.5">
+                "Kopi Susu Gula Aren &amp; Roti Bakar" naik +65% minggu ini!
+              </h3>
+              <p id="merchant-trend-desc" class="text-xs text-gray-300 mt-1 leading-relaxed">
+                Sistem POS Aksara &amp; Media Analytics mendeteksi lonjakan pencarian dan pembelian kategori <strong>Kopi &amp; Camilan Sore</strong> di sekitar <span class="text-cyan-300 font-medium">Sleman</span>. Tarik pembeli baru yang bertransaksi QRIS di merchant sekitar Anda.
+              </p>
+            </div>
+          </div>
+
+          <!-- Promo Offer Customization -->
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-medium text-gray-300 mb-1.5">Pilih Penawaran Kupon Struk Digital</label>
+              <select id="merchant-promo-type" onchange="updateMerchantPreview()" class="w-full bg-gray-900 border border-gray-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500">
+                <option value="Diskon Rp 3.000 Kopi Susu Gula Aren">🎁 Diskon Rp 3.000 Kopi Susu Gula Aren (Min. Belanja Rp 15.000)</option>
+                <option value="Gratis Roti Bakar Mini setiap beli 2 Minuman">🥪 Gratis Roti Bakar Mini setiap beli 2 Minuman</option>
+                <option value="Cashback QRIS 15% untuk Transaksi Pertama">⚡ Cashback QRIS 15% untuk Transaksi Pertama di Toko</option>
+              </select>
+            </div>
+
+            <!-- Interactive Budget Slider -->
+            <div class="p-4 rounded-xl bg-[#0B0F19] border border-gray-800 space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="merchant-budget-slider" class="text-xs font-medium text-gray-300">Alokasi Budget Iklan (Potong Saldo Settlement)</label>
+                <span id="merchant-budget-value" class="text-base font-bold text-cyan-400">Rp 50.000</span>
+              </div>
+              
+              <input id="merchant-budget-slider" type="range" min="25000" max="200000" step="25000" value="50000" oninput="updateMerchantBudget()" class="w-full" />
+              
+              <div class="flex justify-between text-[11px] text-gray-500">
+                <span>Rp 25.000</span>
+                <span>Rp 100.000</span>
+                <span>Rp 200.000</span>
+              </div>
+
+              <!-- Dynamic Reach & ROI Projection -->
+              <div class="grid grid-cols-3 gap-3 pt-2 border-t border-gray-800/80 text-center">
+                <div>
+                  <p class="text-[11px] text-gray-400">Est. Jangkauan Struk</p>
+                  <p id="merchant-est-reach" class="text-sm font-bold text-white mt-0.5">~450 Pembeli</p>
+                </div>
+                <div>
+                  <p class="text-[11px] text-gray-400">Est. Klaim Kupon</p>
+                  <p id="merchant-est-claims" class="text-sm font-bold text-emerald-400 mt-0.5">68–85 Orang</p>
+                </div>
+                <div>
+                  <p class="text-[11px] text-gray-400">Potensi Omzet Baru</p>
+                  <p id="merchant-est-revenue" class="text-sm font-bold text-amber-400 mt-0.5">Rp 1.125.000</p>
+                </div>
+              </div>
+            </div>
+
+            <button id="btn-activate-merchant-promo" onclick="activateMerchantPromo()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-gray-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all cursor-pointer flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              Aktifkan Promo dari Saldo Settlement
+            </button>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Live Customer Post-QRIS Digital Receipt Preview -->
+        <div class="lg:col-span-5 bg-[#111827] border border-gray-800 rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-center">
+          <div class="w-full flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold text-gray-300">Live Preview: Struk Digital Post-QRIS</span>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Tampil di HP Pembeli</span>
+          </div>
+
+          <!-- Simulated Smartphone Receipt Card -->
+          <div class="w-full max-w-xs bg-gray-950 border-2 border-gray-800 rounded-3xl p-4 shadow-2xl space-y-3">
+            <!-- Payment Success Header -->
+            <div class="text-center border-b border-dashed border-gray-800 pb-3">
+              <div class="w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-1.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <p class="text-xs font-semibold text-white">Pembayaran QRIS Berhasil</p>
+              <p class="text-[11px] text-gray-400">Warung Makan Bu Siti • Rp 24.000</p>
+            </div>
+
+            <!-- Sponsored Hyper-Local Ad Slot -->
+            <div class="rounded-2xl bg-gradient-to-br from-cyan-950 via-gray-900 to-emerald-950 border border-cyan-500/40 p-3.5 relative overflow-hidden">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[9px] uppercase tracking-wider font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">
+                  Promo Sekitar Anda • 400m
+                </span>
+                <span class="text-[10px] text-amber-400 font-semibold">🔥 Trending</span>
+              </div>
+              <p class="text-xs font-bold text-white leading-snug" id="preview-promo-title">
+                Diskon Rp 3.000 Kopi Susu Gula Aren
+              </p>
+              <p class="text-[11px] text-gray-300 mt-1">
+                Khusus pembayaran QRIS Aksara di <strong>Kedai Kopi Senja</strong>. Berlaku hari ini!
+              </p>
+              <div class="mt-3 pt-2.5 border-t border-gray-800/80 flex items-center justify-between">
+                <span class="text-[10px] font-mono text-cyan-300 bg-cyan-950 px-2 py-1 rounded border border-cyan-500/30">
+                  KODE: AKSARA-KOPI
+                </span>
+                <span class="text-[11px] font-semibold text-emerald-400">Klaim Kupon →</span>
+              </div>
+            </div>
+
+            <p class="text-[10px] text-center text-gray-500">Powered by AINO–Aksara Payment &amp; Retail Media</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE CAMPAIGN LAUNCH MODAL (B2B VIEW)                          -->
+  <!-- ===================================================================== -->
+  <div id="campaign-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-[#111827] border border-gray-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-gray-800 pb-3">
+        <div>
+          <span id="modal-trigger-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-400">
+            Emerging Viral Trigger
+          </span>
+          <h3 id="modal-title" class="text-base font-bold text-white mt-1">Launch Trial Voucher Ads</h3>
+        </div>
+        <button onclick="closeCampaignModal()" class="text-gray-400 hover:text-white p-1 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-3.5 text-xs">
+        <div>
+          <label class="block text-gray-400 mb-1">Nama Brand / Klien FMCG</label>
+          <input id="modal-brand-name" type="text" value="Nusantara Beverage Co." class="w-full bg-gray-900 border border-gray-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-cyan-500" />
+        </div>
+
+        <div>
+          <label class="block text-gray-400 mb-1">Kategori Target SKU (POS Mapping)</label>
+          <input id="modal-category" type="text" readonly class="w-full bg-gray-900/60 border border-gray-800 rounded-xl px-3.5 py-2.5 text-cyan-300 font-medium" />
+        </div>
+
+        <div>
+          <label class="block text-gray-400 mb-1">Pilih Kanal Penayangan Iklan (Ad Slot)</label>
+          <select id="modal-ad-slot" class="w-full bg-gray-900 border border-gray-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-cyan-500">
+            <option value="Post-QRIS Digital Receipt">Post-QRIS Digital Receipt (Struk Pelanggan)</option>
+            <option value="MPOS Customer Display">MPOS Customer-Facing Display (Layar Kasir)</option>
+            <option value="Commerce App Home Banner">Aplikasi Commerce Aksara (Checkout &amp; Home)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-gray-400 mb-1">Budget Kampanye Hiper-Lokal (IDR)</label>
+          <select id="modal-budget" class="w-full bg-gray-900 border border-gray-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-cyan-500">
+            <option value="Rp 5.000.000 (~45.000 Tayangan)">Rp 5.000.000 (~45.000 Tayangan)</option>
+            <option value="Rp 15.000.000 (~140.000 Tayangan)">Rp 15.000.000 (~140.000 Tayangan)</option>
+            <option value="Rp 30.000.000 (~300.000 Tayangan)">Rp 30.000.000 (~300.000 Tayangan)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-gray-800">
+        <button onclick="closeCampaignModal()" class="px-4 py-2.5 rounded-xl bg-gray-900 hover:bg-gray-800 text-gray-300 text-xs font-medium cursor-pointer">
+          Batal
+        </button>
+        <button onclick="deployCampaign()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-gray-950 text-xs font-bold shadow-lg shadow-cyan-500/20 cursor-pointer">
+          🚀 Deploy Kampanye Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // Regional & Timeframe Mock Dataset
+    const regionalData = {
+      sleman: {
+        name: 'Sleman, Yogyakarta',
+        '7d': {
+          velocity: '+184%',
+          velocitySub: 'LazarusNLP Phrases: Matcha / Isotonik',
+          posLift: '+32.4%',
+          posSub: '441 Merchant MPOS & Commerce Aktif',
+          organicScore: '92.4%',
+          roas: '4.8x',
+          labels: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
+          mediaSeries: [22, 35, 58, 84, 92, 88, 95],
+          posSeries: [12, 14, 19, 28, 42, 54, 61],
+          insight: 'Frasa tersaring <span class="text-cyan-300 font-medium">#MatchaOatMilk</span> (IG &amp; Berita Lokal Sleman) memicu kenaikan transaksi QRIS kategori <em>Beverage &gt; Non-Coffee</em> sebesar <span class="text-emerald-400 font-semibold">+28.4% pada H+2</span>. Waktu optimal penayangan kupon: 13.00–17.00 WIB.'
+        },
+        '30d': {
+          velocity: '+240%',
+          velocitySub: 'Tren Bulanan: Minuman Dingin & Kopi Literan',
+          posLift: '+41.8%',
+          posSub: '441 Merchant MPOS & Commerce Aktif',
+          organicScore: '94.1%',
+          roas: '5.2x',
+          labels: ['Minggu 1', 'Minggu 2', 'Minggu 3', 'Minggu 4'],
+          mediaSeries: [30, 52, 78, 94],
+          posSeries: [15, 24, 45, 68],
+          insight: 'Sepanjang 30 hari terakhir di Sleman, kampanye berbasis cuaca panas meningkatkan konversi kupon minuman isotonik &amp; kopi susu sebesar <span class="text-emerald-400 font-semibold">+41.8%</span> di klaster kampus UGM &amp; UNY.'
+        },
+        clusters: [
+          { name: 'Klaster Kampus', meta: '142 Merchant' },
+          { name: 'Pusat Kuliner', meta: '210 Merchant' },
+          { name: 'Perkantoran', meta: '89 Merchant' }
+        ],
+        triggers: [
+          {
+            domain: 'fnb',
+            badge: '🔥 EMERGING VIRAL',
+            badgeClass: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30',
+            category: 'Minuman Matcha & Oat Milk',
+            stats: 'Media: +210% | POS: +14%',
+            area: 'Area: Kec. Depok & Kaliurang, Sleman',
+            cta: '⚡ Launch Trial Voucher Ads'
+          },
+          {
+            domain: 'health',
+            badge: '📈 CONFIRMED BOOM',
+            badgeClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+            category: 'Minuman Isotonik & Vitamin C',
+            stats: 'Media: +145% | POS: +41%',
+            area: 'Area: Radius 2km Kampus UGM',
+            cta: '🎯 Launch Cross-Sell Snack'
+          },
+          {
+            domain: 'fnb',
+            badge: '🌦️ WEATHER TRIGGER',
+            badgeClass: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+            category: 'Mie Pedas & Makanan Hangat',
+            stats: 'Hujan Sore | POS Sore: +36%',
+            area: 'Area: Seturan & Babarsari',
+            cta: '🚀 Aktifkan Promo Commerce'
+          }
+        ],
+        merchantHeadline: '"Kopi Susu Gula Aren & Roti Bakar" naik +65% minggu ini!',
+        merchantDesc: 'Sistem POS Aksara & Media Analytics mendeteksi lonjakan pencarian dan pembelian kategori <strong>Kopi & Camilan Sore</strong> di sekitar <span class="text-cyan-300 font-medium">Sleman</span>. Tarik pembeli baru yang bertransaksi QRIS di merchant sekitar Anda.'
+      },
+      jaksel: {
+        name: 'Jakarta Selatan',
+        '7d': {
+          velocity: '+215%',
+          velocitySub: 'IG Reels & X: Cold-Pressed Juice & Protein',
+          posLift: '+38.9%',
+          posSub: '820 Merchant MPOS & Commerce Aktif',
+          organicScore: '89.8%',
+          roas: '5.4x',
+          labels: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
+          mediaSeries: [40, 55, 72, 88, 96, 91, 85],
+          posSeries: [20, 26, 35, 49, 64, 70, 66],
+          insight: 'Tren gaya hidup lari &amp; padel di Jakarta Selatan mendorong lonjakan pembelian kategori <em>Healthy Beverage &amp; Energy Bar</em> sebesar <span class="text-emerald-400 font-semibold">+38.9%</span> pada jam pulang kantor (17.00–20.00 WIB).'
+        },
+        '30d': {
+          velocity: '+290%',
+          velocitySub: 'Tren Bulanan: Specialty Coffee & Healthy Grab',
+          posLift: '+46.2%',
+          posSub: '820 Merchant MPOS & Commerce Aktif',
+          organicScore: '91.5%',
+          roas: '5.9x',
+          labels: ['Minggu 1', 'Minggu 2', 'Minggu 3', 'Minggu 4'],
+          mediaSeries: [45, 68, 85, 98],
+          posSeries: [22, 38, 58, 76],
+          insight: 'Tingkat penukaran kupon Post-QRIS di area SCBD, Senopati, dan Blok M mencapai <span class="text-emerald-400 font-semibold">21.4%</span> untuk kategori minuman siap saji.'
+        },
+        clusters: [
+          { name: 'SCBD & Sudirman', meta: '310 Merchant' },
+          { name: 'Blok M & Melawai', meta: '295 Merchant' },
+          { name: 'Kemang & Cipete', meta: '215 Merchant' }
+        ],
+        triggers: [
+          {
+            domain: 'health',
+            badge: '🔥 EMERGING VIRAL',
+            badgeClass: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30',
+            category: 'Cold-Pressed Juice & Kombucha',
+            stats: 'Media: +230% | POS: +19%',
+            area: 'Area: Senopati & Gunawarman',
+            cta: '⚡ Launch Trial Voucher Ads'
+          },
+          {
+            domain: 'fnb',
+            badge: '📈 CONFIRMED BOOM',
+            badgeClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+            category: 'Artisan Bakery & Pastry',
+            stats: 'Media: +170% | POS: +44%',
+            area: 'Area: Blok M & Panglima Polim',
+            cta: '🎯 Launch Cross-Sell Coffee'
+          },
+          {
+            domain: 'health',
+            badge: '📅 PAYDAY TRIGGER',
+            badgeClass: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+            category: 'Skincare & Personal Care',
+            stats: 'Payday Spike | POS: +52%',
+            area: 'Area: Kuningan & Tebet',
+            cta: '🚀 Aktifkan Promo Commerce'
+          }
+        ],
+        merchantHeadline: '"Artisan Croissant & Iced Americano" naik +78% minggu ini!',
+        merchantDesc: 'Sistem POS Aksara mendeteksi lonjakan transaksi pagi dan sore di sekitar <span class="text-cyan-300 font-medium">Jakarta Selatan</span>. Tampilkan kupon promo toko Anda tepat setelah pelanggan membayar QRIS.'
+      },
+      malang: {
+        name: 'Lowokwaru, Malang',
+        '7d': {
+          velocity: '+196%',
+          velocitySub: 'LazarusNLP Phrases: Bakso Pedas & Kopi Susu',
+          posLift: '+35.1%',
+          posSub: '512 Merchant MPOS & Commerce Aktif',
+          organicScore: '93.7%',
+          roas: '5.1x',
+          labels: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
+          mediaSeries: [28, 42, 66, 85, 94, 97, 90],
+          posSeries: [15, 19, 27, 39, 52, 65, 62],
+          insight: 'Percakapan viral kuliner pedas &amp; cuaca sejuk di Lowokwaru, Malang mendorong kenaikan transaksi POS kategori <em>Hot Snacks &amp; Coffee</em> sebesar <span class="text-emerald-400 font-semibold">+35.1%</span> di sekitar Soekarno-Hatta.'
+        },
+        '30d': {
+          velocity: '+255%',
+          velocitySub: 'Tren Bulanan: Kuliner Mahasiswa & Minuman Hangat',
+          posLift: '+43.0%',
+          posSub: '512 Merchant MPOS & Commerce Aktif',
+          organicScore: '95.0%',
+          roas: '5.5x',
+          labels: ['Minggu 1', 'Minggu 2', 'Minggu 3', 'Minggu 4'],
+          mediaSeries: [34, 58, 80, 95],
+          posSeries: [18, 30, 49, 71],
+          insight: 'Integrasi struk QRIS di koridor Suhat dan Dinoyo menghasilkan tingkat kunjungan ulang (repeat visit) sebesar <span class="text-emerald-400 font-semibold">19.8%</span> dalam 7 hari.'
+        },
+        clusters: [
+          { name: 'Koridor Suhat & UB', meta: '230 Merchant' },
+          { name: 'Dinoyo & Tlogomas', meta: '168 Merchant' },
+          { name: 'Ijen & Klojen', meta: '114 Merchant' }
+        ],
+        triggers: [
+          {
+            domain: 'fnb',
+            badge: '🔥 EMERGING VIRAL',
+            badgeClass: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30',
+            category: 'Dimsum Mentai & Camilan Pedas',
+            stats: 'Media: +205% | POS: +17%',
+            area: 'Area: Soekarno-Hatta, Lowokwaru',
+            cta: '⚡ Launch Trial Voucher Ads'
+          },
+          {
+            domain: 'fnb',
+            badge: '📈 CONFIRMED BOOM',
+            badgeClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+            category: 'Kopi Susu & Minuman Cokelat',
+            stats: 'Media: +160% | POS: +39%',
+            area: 'Area: Radius 2km Kampus UB & UM',
+            cta: '🎯 Launch Cross-Sell Snack'
+          },
+          {
+            domain: 'health',
+            badge: '🌦️ WEATHER TRIGGER',
+            badgeClass: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+            category: 'Minuman Jahe & Mie Kuah',
+            stats: 'Suhu 20°C | POS Malam: +42%',
+            area: 'Area: Dinoyo & Merjosari',
+            cta: '🚀 Aktifkan Promo Commerce'
+          }
+        ],
+        merchantHeadline: '"Dimsum Mentai & Kopi Susu Dingin" naik +71% minggu ini!',
+        merchantDesc: 'Sistem POS Aksara mendeteksi tingginya transaksi mahasiswa di sekitar <span class="text-cyan-300 font-medium">Lowokwaru, Malang</span>. Jangkau ribuan pembeli QRIS di sekitar lokasi Anda.'
+      },
+      surakarta: {
+        name: 'Surakarta (Solo)',
+        '7d': {
+          velocity: '+162%',
+          velocitySub: 'LazarusNLP Phrases: Es Teh Jumbo & Wedangan',
+          posLift: '+29.7%',
+          posSub: '365 Merchant MPOS & Commerce Aktif',
+          organicScore: '94.8%',
+          roas: '4.6x',
+          labels: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
+          mediaSeries: [20, 31, 49, 70, 82, 89, 86],
+          posSeries: [11, 15, 21, 30, 41, 53, 50],
+          insight: 'Event akhir pekan &amp; wisata kuliner di Surakarta memicu peningkatan transaksi QRIS kategori <em>Local Beverages &amp; Oleh-oleh</em> sebesar <span class="text-emerald-400 font-semibold">+29.7%</span>.'
+        },
+        '30d': {
+          velocity: '+210%',
+          velocitySub: 'Tren Bulanan: Minuman Teh & Kuliner Malam',
+          posLift: '+36.5%',
+          posSub: '365 Merchant MPOS & Commerce Aktif',
+          organicScore: '95.2%',
+          roas: '4.9x',
+          labels: ['Minggu 1', 'Minggu 2', 'Minggu 3', 'Minggu 4'],
+          mediaSeries: [28, 46, 69, 88],
+          posSeries: [14, 24, 40, 59],
+          insight: 'Kupon promosi lintas merchant di area Slamet Riyadi &amp; Manahan meningkatkan nilai keranjang belanja rata-rata (basket size) sebesar <span class="text-emerald-400 font-semibold">+18.5%</span>.'
+        },
+        clusters: [
+          { name: 'Slamet Riyadi', meta: '145 Merchant' },
+          { name: 'Manahan & UNS', meta: '132 Merchant' },
+          { name: 'Pasar Gede', meta: '88 Merchant' }
+        ],
+        triggers: [
+          {
+            domain: 'fnb',
+            badge: '🔥 EMERGING VIRAL',
+            badgeClass: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30',
+            category: 'Teh Tarik & Es Teh Nusantara',
+            stats: 'Media: +175% | POS: +15%',
+            area: 'Area: Manahan & Jebres, Solo',
+            cta: '⚡ Launch Trial Voucher Ads'
+          },
+          {
+            domain: 'fnb',
+            badge: '📈 CONFIRMED BOOM',
+            badgeClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+            category: 'Snack Kemasan & Keripik',
+            stats: 'Media: +132% | POS: +33%',
+            area: 'Area: Koridor Slamet Riyadi',
+            cta: '🎯 Launch Cross-Sell Drink'
+          },
+          {
+            domain: 'health',
+            badge: '🎪 LOCAL EVENT',
+            badgeClass: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+            category: 'Air Mineral & Minuman Dingin',
+            stats: 'Festival Akhir Pekan | +48%',
+            area: 'Area: Pura Mangkunegaran',
+            cta: '🚀 Aktifkan Promo Commerce'
+          }
+        ],
+        merchantHeadline: '"Teh Tarik & Camilan Wedangan" naik +58% minggu ini!',
+        merchantDesc: 'Sistem POS Aksara mendeteksi peningkatan trafik wisata dan pembeli QRIS di sekitar <span class="text-cyan-300 font-medium">Surakarta</span>. Aktifkan promo instan dari saldo settlement Anda.'
+      }
+    };
+
+    // Active Brand Campaigns List
+    let activeCampaigns = [
+      {
+        brand: 'HydroPlus Isotonik',
+        category: 'Minuman Dingin',
+        slot: 'Post-QRIS Digital Receipt',
+        impressions: '18.420',
+        redeems: '3.350 (18.2%)',
+        lift: '+34.2%'
+      },
+      {
+        brand: 'Kopi Kenangan Nusantara',
+        category: 'Beverage > Coffee',
+        slot: 'MPOS Customer Display',
+        impressions: '15.800',
+        redeems: '2.610 (16.5%)',
+        lift: '+27.8%'
+      },
+      {
+        brand: 'Chitato Lite FMCG',
+        category: 'Snack & Confectionery',
+        slot: 'Commerce App Home Banner',
+        impressions: '14.030',
+        redeems: '1.980 (14.1%)',
+        lift: '+22.5%'
+      }
+    ];
+
+    let correlationChartInstance = null;
+    let merchantBaseBalance = 1450000;
+
+    // Initialize Chart.js Dual-Line Correlation Chart
+    function initChart() {
+      const ctx = document.getElementById('correlationChart').getContext('2d');
+      const initialData = regionalData.sleman['7d'];
+
+      const cyanGradient = ctx.createLinearGradient(0, 0, 0, 280);
+      cyanGradient.addColorStop(0, 'rgba(6, 182, 212, 0.28)');
+      cyanGradient.addColorStop(1, 'rgba(6, 182, 212, 0.0)');
+
+      const emeraldGradient = ctx.createLinearGradient(0, 0, 0, 280);
+      emeraldGradient.addColorStop(0, 'rgba(16, 185, 129, 0.25)');
+      emeraldGradient.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+
+      correlationChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: initialData.labels,
+          datasets: [
+            {
+              label: 'Commercial Media Buzz Index (Filtered)',
+              data: initialData.mediaSeries,
+              borderColor: '#06B6D4',
+              backgroundColor: cyanGradient,
+              borderWidth: 2.5,
+              borderDash: [5, 5],
+              pointBackgroundColor: '#06B6D4',
+              pointBorderColor: '#0B0F19',
+              pointBorderWidth: 2,
+              pointRadius: 4,
+              pointHoverRadius: 6,
+              tension: 0.38,
+              fill: true
+            },
+            {
+              label: 'Actual POS Transaction Growth (%)',
+              data: initialData.posSeries,
+              borderColor: '#10B981',
+              backgroundColor: emeraldGradient,
+              borderWidth: 3,
+              pointBackgroundColor: '#10B981',
+              pointBorderColor: '#0B0F19',
+              pointBorderWidth: 2,
+              pointRadius: 4.5,
+              pointHoverRadius: 6.5,
+              tension: 0.38,
+              fill: true
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: 'index',
+            intersect: false,
+          },
+          plugins: {
+            legend: {
+              display: false
+            },
+            tooltip: {
+              backgroundColor: '#0B0F19',
+              titleColor: '#F9FAFB',
+              bodyColor: '#D1D5DB',
+              borderColor: '#374151',
+              borderWidth: 1,
+              padding: 12,
+              cornerRadius: 10,
+              titleFont: { family: 'Poppins', size: 12, weight: '600' },
+              bodyFont: { family: 'Poppins', size: 11 },
+              callbacks: {
+                label: function(context) {
+                  return ` ${context.dataset.label}: +${context.parsed.y}%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: {
+                color: 'rgba(31, 41, 55, 0.5)',
+                drawBorder: false
+              },
+              ticks: {
+                color: '#9CA3AF',
+                font: { family: 'Poppins', size: 11 }
+              }
+            },
+            y: {
+              beginAtZero: true,
+              grid: {
+                color: 'rgba(31, 41, 55, 0.5)',
+                drawBorder: false
+              },
+              ticks: {
+                color: '#9CA3AF',
+                font: { family: 'Poppins', size: 11 },
+                callback: function(value) {
+                  return '+' + value + '%';
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Commercial Filtering Toggle Handler
+    function toggleCommercialFilter() {
+      const brandSafe = document.getElementById('chk-brand-safe').checked;
+      const organicOnly = document.getElementById('chk-organic-only').checked;
+      const badge = document.getElementById('filter-status-badge');
+
+      if (brandSafe && organicOnly) {
+        badge.textContent = 'Strict Brand-Safe Active';
+        badge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+      } else if (brandSafe || organicOnly) {
+        badge.textContent = 'Partial Filter Active';
+        badge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30';
+      } else {
+        badge.textContent = 'Raw Unfiltered Feed';
+        badge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30';
+      }
+
+      updateDashboardData();
+      showToast('Parameter Commercial Filtering Elasticsearch diperbarui.', 'cyan');
+    }
+
+    // Update Dashboard when Region, Timeframe, or Commercial Filter Changes
+    function updateDashboardData() {
+      const regionKey = document.getElementById('filter-region').value;
+      const timeframeKey = document.getElementById('filter-timeframe').value;
+      const domainFilter = document.getElementById('filter-domain').value;
+      const organicOnly = document.getElementById('chk-organic-only').checked;
+
+      const regionObj = regionalData[regionKey];
+      const metrics = regionObj[timeframeKey];
+
+      // Update KPI Cards
+      document.getElementById('kpi-velocity').textContent = metrics.velocity;
+      document.getElementById('kpi-velocity-sub').textContent = metrics.velocitySub;
+      document.getElementById('kpi-pos-lift').textContent = metrics.posLift;
+      document.getElementById('kpi-pos-sub').textContent = metrics.posSub;
+      document.getElementById('kpi-organic').textContent = organicOnly ? metrics.organicScore : '68.5%';
+      document.getElementById('kpi-roas').textContent = metrics.roas;
+
+      // Update AI Insight
+      document.getElementById('ai-insight-text').innerHTML = metrics.insight;
+
+      // Update Chart
+      if (correlationChartInstance) {
+        correlationChartInstance.data.labels = metrics.labels;
+        correlationChartInstance.data.datasets[0].data = metrics.mediaSeries;
+        correlationChartInstance.data.datasets[1].data = metrics.posSeries;
+        correlationChartInstance.update();
+      }
+
+      // Update Clusters
+      document.getElementById('cluster-1-name').textContent = regionObj.clusters[0].name;
+      document.getElementById('cluster-1-meta').textContent = regionObj.clusters[0].meta;
+      document.getElementById('cluster-2-name').textContent = regionObj.clusters[1].name;
+      document.getElementById('cluster-2-meta').textContent = regionObj.clusters[1].meta;
+      document.getElementById('cluster-3-name').textContent = regionObj.clusters[2].name;
+      document.getElementById('cluster-3-meta').textContent = regionObj.clusters[2].meta;
+
+      // Filter Triggers by Commercial Domain
+      const filteredTriggers = domainFilter === 'all'
+        ? regionObj.triggers
+        : regionObj.triggers.filter(t => t.domain === domainFilter);
+
+      // Update Early Demand Radar Triggers
+      const radarContainer = document.getElementById('radar-triggers-list');
+      radarContainer.innerHTML = filteredTriggers.map(trigger => `
+        <div class="p-3.5 rounded-xl bg-[#0B0F19] border border-gray-800 hover:border-gray-700 transition-all flex flex-col justify-between gap-2.5">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${trigger.badgeClass}">
+                ${trigger.badge}
+              </span>
+              <span class="text-[11px] font-semibold text-gray-300">${trigger.stats}</span>
+            </div>
+            <h4 class="text-xs sm:text-sm font-semibold text-white mt-2">${trigger.category}</h4>
+            <p class="text-[11px] text-gray-400 mt-0.5">${trigger.area}</p>
+          </div>
+          <button onclick="openCampaignModal('${trigger.cta.replace(/^[^\w]+/, '')}', '${trigger.category}', '${trigger.badge}')" class="w-full py-2 px-3 rounded-lg bg-gray-900 hover:bg-cyan-500/15 text-cyan-300 hover:text-cyan-200 border border-gray-800 hover:border-cyan-500/40 text-xs font-semibold transition-all cursor-pointer text-center">
+            ${trigger.cta}
+          </button>
+        </div>
+      `).join('');
+
+      // Update Merchant Self-Serve Copy
+      document.getElementById('merchant-trend-headline').textContent = regionObj.merchantHeadline;
+      document.getElementById('merchant-trend-desc').innerHTML = regionObj.merchantDesc;
+    }
+
+    // Render Live Campaigns Table
+    function renderCampaignsTable() {
+      const tbody = document.getElementById('campaigns-table-body');
+      tbody.innerHTML = activeCampaigns.map(c => `
+        <tr class="hover:bg-gray-900/50 transition-colors">
+          <td class="py-3 pr-3">
+            <p class="font-semibold text-white">${c.brand}</p>
+            <p class="text-[11px] text-gray-400">${c.category}</p>
+          </td>
+          <td class="py-3 pr-3">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-gray-800 text-gray-300 border border-gray-700">
+              ${c.slot}
+            </span>
+          </td>
+          <td class="py-3 pr-3 text-right font-medium text-gray-200">${c.impressions}</td>
+          <td class="py-3 pr-3 text-right font-medium text-cyan-400">${c.redeems}</td>
+          <td class="py-3 text-right font-bold text-emerald-400">${c.lift}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Switch between B2B View and Merchant Self-Serve View
+    function switchView(mode) {
+      const b2bSection = document.getElementById('view-b2b');
+      const merchantSection = document.getElementById('view-merchant');
+      const btnB2b = document.getElementById('btn-view-b2b');
+      const btnMerchant = document.getElementById('btn-view-merchant');
+
+      if (mode === 'b2b') {
+        b2bSection.classList.remove('hidden');
+        merchantSection.classList.add('hidden');
+        
+        btnB2b.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shadow-sm cursor-pointer';
+        btnMerchant.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-medium text-gray-400 hover:text-gray-200 transition-all border border-transparent cursor-pointer';
+      } else {
+        b2bSection.classList.add('hidden');
+        merchantSection.classList.remove('hidden');
+
+        btnMerchant.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shadow-sm cursor-pointer';
+        btnB2b.className = 'flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-xs font-medium text-gray-400 hover:text-gray-200 transition-all border border-transparent cursor-pointer';
+      }
+    }
+
+    // Modal Controls
+    function openCampaignModal(title, category, badge) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-category').value = category;
+      document.getElementById('modal-trigger-badge').textContent = badge;
+      
+      const modal = document.getElementById('campaign-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCampaignModal() {
+      const modal = document.getElementById('campaign-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function deployCampaign() {
+      const brand = document.getElementById('modal-brand-name').value.trim() || 'Partner Brand';
+      const category = document.getElementById('modal-category').value;
+      const slot = document.getElementById('modal-ad-slot').value;
+
+      activeCampaigns.unshift({
+        brand: brand,
+        category: category,
+        slot: slot,
+        impressions: '1.250 (Live)',
+        redeems: '215 (17.2%)',
+        lift: '+29.4%'
+      });
+
+      renderCampaignsTable();
+      closeCampaignModal();
+      showToast(`Kampanye "${brand}" berhasil diluncurkan ke slot ${slot}!`, 'cyan');
+    }
+
+    // Merchant Self-Serve Interactive Logic
+    function formatRupiah(num) {
+      return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function updateMerchantBudget() {
+      const budget = parseInt(document.getElementById('merchant-budget-slider').value, 10);
+      document.getElementById('merchant-budget-value').textContent = formatRupiah(budget);
+
+      const reach = Math.round((budget / 50000) * 450);
+      const minClaims = Math.round(reach * 0.15);
+      const maxClaims = Math.round(reach * 0.19);
+      const estRev = Math.round((budget / 50000) * 1125000);
+
+      document.getElementById('merchant-est-reach').textContent = `~${reach.toLocaleString('id-ID')} Pembeli`;
+      document.getElementById('merchant-est-claims').textContent = `${minClaims}–${maxClaims} Orang`;
+      document.getElementById('merchant-est-revenue').textContent = formatRupiah(estRev);
+    }
+
+    function updateMerchantPreview() {
+      const selectedPromo = document.getElementById('merchant-promo-type').value;
+      document.getElementById('preview-promo-title').textContent = selectedPromo;
+    }
+
+    function activateMerchantPromo() {
+      const budget = parseInt(document.getElementById('merchant-budget-slider').value, 10);
+      const remainingBalance = merchantBaseBalance - budget;
+
+      document.getElementById('merchant-balance-display').textContent = formatRupiah(remainingBalance);
+      const badge = document.getElementById('merchant-deducted-badge');
+      badge.textContent = `Dialokasikan Iklan: ${formatRupiah(budget)}`;
+      badge.classList.remove('hidden');
+
+      const btn = document.getElementById('btn-activate-merchant-promo');
+      btn.innerHTML = `
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+        Promo Aktif & Tayang di Struk QRIS Sekitar!
+      `;
+      btn.classList.remove('from-cyan-500', 'to-emerald-500');
+      btn.classList.add('bg-emerald-500', 'text-gray-950');
+
+      showToast(`Promo berhasil diaktifkan! Saldo settlement dipotong ${formatRupiah(budget)}.`, 'emerald');
+    }
+
+    // Toast Notification Helper
+    function showToast(message, color = 'cyan') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderClass = color === 'emerald' ? 'border-emerald-500/50 text-emerald-300' : 'border-cyan-500/50 text-cyan-300';
+      
+      toast.className = `pointer-events-auto bg-[#111827] border ${borderClass} px-4 py-3 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2.5 transition-all duration-300`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${color === 'emerald' ? 'bg-emerald-400' : 'bg-cyan-400'}"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      initChart();
+      updateDashboardData();
+      renderCampaignsTable();
+      updateMerchantBudget();
+    });
+  </script>
+</body>
+</html>
